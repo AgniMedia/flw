@@ -127,6 +127,8 @@ ${eye(-23)}${eye(23)}
       <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8946a" stop-opacity="0"/><stop offset=".75" stop-color="#e8946a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc58f" stop-opacity=".95"/></linearGradient>
       <linearGradient id="dawnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8946a" stop-opacity=".45"/><stop offset="1" stop-color="#e8946a" stop-opacity="0"/></linearGradient>
       <radialGradient id="moonHalo"><stop offset="0" stop-color="#dfe8e4" stop-opacity=".5"/><stop offset=".35" stop-color="#cfdad6" stop-opacity=".16"/><stop offset="1" stop-color="#cfdad6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bloodHalo"><stop offset="0" stop-color="#b8442f" stop-opacity=".55"/><stop offset=".35" stop-color="#8e2f22" stop-opacity=".2"/><stop offset="1" stop-color="#8e2f22" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bloodFace" cx=".42" cy=".4"><stop offset="0" stop-color="#d98a68"/><stop offset=".6" stop-color="#a9432e"/><stop offset="1" stop-color="#6f2219"/></radialGradient>
       <radialGradient id="moonFace" cx=".42" cy=".4"><stop offset="0" stop-color="#f4f7f2"/><stop offset="1" stop-color="#c8d3ce"/></radialGradient>
       <radialGradient id="lampHalo"><stop offset="0" stop-color="#f3eedc" stop-opacity=".55"/><stop offset=".25" stop-color="#e9e3cc" stop-opacity=".18"/><stop offset="1" stop-color="#e9e3cc" stop-opacity="0"/></radialGradient>
       <radialGradient id="pool" cx=".5" cy=".5"><stop offset="0" stop-color="#d9d4bf" stop-opacity=".28"/><stop offset="1" stop-color="#d9d4bf" stop-opacity="0"/></radialGradient>
@@ -140,6 +142,7 @@ ${eye(-23)}${eye(23)}
       <g fill="#dfe8e4">${stars()}</g>
       <circle cx="702" cy="150" r="190" fill="url(#moonHalo)"/>
       <circle cx="702" cy="150" r="44" fill="url(#moonFace)"/>
+      <g class="blood"><circle cx="702" cy="150" r="190" fill="url(#bloodHalo)"/><circle cx="702" cy="150" r="44" fill="url(#bloodFace)"/></g>
       <path d="M690 134a6 6 0 1 0 1 0ZM716 162a4 4 0 1 0 1 0ZM704 172a3 3 0 1 0 1 0Z" fill="#b5c1bc" opacity=".5"/>
       <g class="clouds" fill="#0b161b" opacity=".85">
         <path d="M480 118c40-14 90-10 130 2c30-8 70-6 96 6c-60 10-170 14-226-8Z"/>

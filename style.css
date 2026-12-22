@@ -427,3 +427,11 @@ dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 .dist li.now i u { background: var(--coral); }
 .dist li.now i em { color: var(--night); font-weight: 800; }
 
+
+/* Dec 23: the moon reddens as he comes, step by step, never flashing; it turns white again when he's banished */
+.blood { opacity: 0; transition: opacity 3s ease-in-out; }
+.world.s1 .blood { opacity: .2; }
+.world.s2 .blood { opacity: .45; }
+.world.s3 .blood { opacity: .75; }
+.world.s4 .blood { opacity: .95; }
+.world.won .blood { opacity: 0; transition-duration: 4s; }
