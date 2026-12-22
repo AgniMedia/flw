@@ -190,16 +190,19 @@
   }
 
   // Never the clues, the answer or the eaten words: those would spoil today's puzzle.
-  // 👀 a stage he reached, ✨ the stage where you banished him, ⬜ a stage he never got to.
+  // One emoji per step, saying what moved Glubbo: 😋 a wrong word he ate, ⏰ the clock ran out, 👀 a peek (Reveal),
+  // then ✨ where you banished him and ⬜ for steps he never took. A loss is five steps, the last one what finished you.
   function shareText() {
     const won = G.result === 1, fedN = eaten().length;
-    const row = [0, 1, 2, 3, 4].map(i => (!won ? "👀" : i < G.winStage ? "👀" : i === G.winStage ? "✨" : "⬜")).join("");
+    const icon = st => (st && st.k === "guess" ? "😋" : st && st.k === "reveal" ? "👀" : "⏰");
+    const row = [0, 1, 2, 3, 4].map(i => (!won ? icon(G.steps[i]) : i < G.winStage ? icon(G.steps[i]) : i === G.winStage ? "✨" : "⬜")).join("");
     let line;
     if (won) line = `Banished Glubbo on clue ${G.winStage + 1} · ${BY.fmtTime(G.t1 - G.t0)}`;
-    else line = "Glubbo ate me 😋" + (fedN ? ` (fed him ${fedN} word${fedN === 1 ? "" : "s"})` : "");
+    else line = "🐙 Glubbo ate me " + (fedN ? `(fed him ${fedN} word${fedN === 1 ? "" : "s"})` : "(didn't say a word)");
     if (G.calm) line += " (calm)";
     return `${C.SHARE_NAME} #${n}\n${row}\n${line}\n${C.DOMAIN}`;
   }
+
   // Phones get their own share menu; desktops, and anything without one, copy to the clipboard.
   const nativeShare = () => !!navigator.share && matchMedia("(pointer:coarse)").matches;
   const shareLabel = () => (nativeShare() ? "Share" : "Copy result");
