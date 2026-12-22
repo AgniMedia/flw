@@ -14,6 +14,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  let src = "direct";   // "share" when they arrived on a shared result's link (/s)
   let gate = false, lastTick = 0;   // true while the first-visit How to play box holds the clock
   let n = 0, P = null, G = null, busy = false, pending = false, synced = false, newDay = false, shownClues = 0, labelTimer = 0, nextText = "";
 
@@ -43,12 +44,19 @@
     BY.worldFed.lastNight(n);  // no-op until the feature is switched on
   }
 
+  // For analytics, from this device's own saved games and nothing personal:
+  // first = their first ever game; age = nights since that first game; gap = nights since the one before this.
+  function visit() {
+    const before = Object.values(store.data.games).filter(g => g.t0 && g.n < n).map(g => g.n);
+    return before.length ? { first: false, age: n - Math.min(...before), gap: n - Math.max(...before) } : { first: true, age: 0, gap: 0 };
+  }
+
   // The clock starts at first sight: not while the page loads in a hidden tab.
   function begin() {
     if (G.t0 || document.hidden || gate) return false;
     G.t0 = BY.now(); G.nextAt = G.t0 + BY.stepMs; G.calm = calm();
     store.save();
-    BY.track("started", { n });
+    BY.track("started", Object.assign({ n, src }, visit()));
     return true;
   }
 
@@ -94,9 +102,9 @@
     G.result = result; G.t1 = BY.now();
     if (result === 1) {
       G.winStage = Math.min(G.steps.length, 4);
-      BY.track("won", { stage: G.winStage, seconds: Math.round(played() / 1000), calm: !!G.calm });
+      BY.track("won", { n, first: visit().first, stage: G.winStage, seconds: Math.round(played() / 1000), calm: !!G.calm });
     } else {
-      BY.track("lost", { calm: !!G.calm });
+      BY.track("lost", { n, first: visit().first, calm: !!G.calm });
     }
     say("");
     BY.worldFed.reportEaten(n, eaten());
@@ -217,7 +225,7 @@
     if (won) line = `Banished Glubbo on clue ${G.winStage + 1} · ${BY.fmtTime(played())}`;
     else line = "🐙 Glubbo ate me " + (fedN ? `(fed him ${fedN} word${fedN === 1 ? "" : "s"})` : "(didn't say a word)");
     if (G.calm) line += " (calm)";
-    return `${C.SHARE_NAME} #${n}\n${row}\n${line}\n${C.DOMAIN}`;
+    return `${C.SHARE_NAME} #${n}\n${row}\n${line}\n${C.DOMAIN}/s`;
   }
 
   // Phones get their own share menu; desktops, and anything without one, copy to the clipboard.
@@ -234,9 +242,8 @@
       ? (fed.length ? `Nearly your last words: ${fed.join(", ")}.` : "No last words tonight. Glubbo went hungry.")
       : (fed.length ? `Your last words were ${fed.join(", ")}.` : "Your last words: silence. Glubbo didn't mind.");
     const st = store.stats(BY.todayNumber());
-    $("streak").textContent = won
-      ? (st.current > 1 ? `🔥 ${st.current} nights in a row` : "🔥 Night 1 of your streak. Come back tomorrow for 2.")
-      : (st.longest > 1 ? `Streak over. Your best: ${st.longest} nights in a row.` : "");
+    // nights played, won or lost: losing never costs the streak, only a missed night does
+    $("streak").textContent = st.current > 1 ? `🔥 ${st.current} nights in a row` : "🔥 Night 1. Come back tomorrow to start a streak.";
     const t = shareText();
     $("share").textContent = t;
     $("shareBtn").textContent = shareLabel();
@@ -333,6 +340,7 @@
     input.value = "";
     if (G.steps.some(s => s.w && BY.matches(v, [s.w])) || BY.matches(v, G.close)) { say("You already tried that."); return focusInput(); }
     if (BY.matches(v, P.answers)) { win(v); return; }
+    if (BY.solvesAsPhrase(v, P)) { win(P.answers[0]); return; }   // the whole phrase: they've got it
     if (BY.matches(v, P.close)) {
       G.close.push(v); store.save(); snd.close();
       say(`${v} is close. It costs nothing, but it isn't the word.`);
@@ -490,6 +498,11 @@
     store.load();
     if (hot && hot.v === 1) store.adopt(hot);
     try { window.claude?.hot?.snapshot?.(() => store.data); } catch (e) {}
+    if (/^\/s\/?$/.test(location.pathname)) {   // a shared link: note it, then show the plain address
+      src = "share";
+      BY.track("share_visit", { first: !Object.values(store.data.games).some(g => g.t0) });
+      try { history.replaceState(null, "", "/" + location.search); } catch (e) {}
+    }
     document.title = C.SITE_NAME;
     $("siteName").textContent = C.SITE_NAME;
     $("tagline").textContent = C.TAGLINE;

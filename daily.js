@@ -80,6 +80,17 @@
   }
   const matches = (guess, list) => list.some(w => forms(w).includes(guess));
 
+  // Typing the whole phrase (DOORBELL for BELL, TUNING FORK for FORK) means the player has solved it.
+  // True when the guess is a clue joined to the answer, either way round, or the phrase from the end screen.
+  function solvesAsPhrase(guess, p) {
+    const withAnswer = (g, base) => p.answers.some(a => forms(clean(a)).some(f => g === base + f || g === f + base));
+    return p.clues.some((c, i) => {
+      if (withAnswer(guess, clean(c))) return true;
+      const phrase = String((p.why || [])[i] || "").replace(/^(a|an|the)\s+/i, "");
+      return clean(phrase) === guess && p.answers.some(a => guess.includes(clean(a)));
+    });
+  }
+
   const fmtTime = ms => {
     const s = Math.max(0, Math.round(ms / 1000));
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -90,6 +101,6 @@
   };
 
   window.BY = Object.assign(window.BY || {}, {
-    local, qs, now, stepMs, dayIndex, todayNumber, prelaunch, winter, msToLaunch, puzzle, loadPuzzle, msToMidnight, clean, matches, fmtTime, fmtClock
+    local, qs, now, stepMs, dayIndex, todayNumber, prelaunch, winter, msToLaunch, puzzle, loadPuzzle, msToMidnight, clean, matches, solvesAsPhrase, fmtTime, fmtClock
   });
 })();

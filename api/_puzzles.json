@@ -39,7 +39,7 @@
    "ROCK",
    "FISH",
    "SHOOTING",
-   "FILM",
+   "MOVIE",
    "TWINKLE"
   ],
   "close": [
@@ -54,7 +54,7 @@
    "rock star",
    "starfish",
    "shooting star",
-   "film star",
+   "movie star",
    "twinkle, twinkle, little star"
   ]
  },
@@ -68,7 +68,7 @@
   ],
   "clues": [
    "COMB",
-   "ZIP",
+   "ZIPPER",
    "SAW",
    "GEAR",
    "SHARK"
@@ -85,7 +85,7 @@
   ],
   "why": [
    "a comb has teeth",
-   "a zip has teeth",
+   "a zipper has teeth",
    "a saw has teeth",
    "a gear has teeth",
    "a shark has rows of them"

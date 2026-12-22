@@ -34,15 +34,15 @@
     const won = done.filter(g => g.result === 1);
     const byStage = [0, 0, 0, 0, 0];
     won.forEach(g => { if (g.winStage != null) byStage[g.winStage]++; });
-    const isWin = n => mem.games[n] && mem.games[n].result === 1;
-    // current streak: back from today if today is won, from yesterday if today isn't finished
+    const isDone = n => mem.games[n] && mem.games[n].result !== 0;
+    // streak = nights played in a row, won or lost: back from today, or from yesterday if today isn't finished
     let start = todayN;
     const t = mem.games[todayN];
     if (!t || t.result === 0) start = todayN - 1;
     let current = 0;
-    for (let n = start; n >= 1 && isWin(n); n--) current++;
+    for (let n = start; n >= 1 && isDone(n); n--) current++;
     let longest = 0, run = 0, prev = null;
-    won.map(g => g.n).sort((a, b) => a - b).forEach(n => {
+    done.map(g => g.n).sort((a, b) => a - b).forEach(n => {
       run = prev !== null && n === prev + 1 ? run + 1 : 1;
       longest = Math.max(longest, run);
       prev = n;
