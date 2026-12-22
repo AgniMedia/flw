@@ -9,7 +9,7 @@ A daily guessing game with something hunting you. Five clues, one word that link
 | `index.html` | The page |
 | `css/style.css` | All styles and animations |
 | `js/config.js` | **Every setting you're likely to change**: name, domain, launch date, clock length, analytics, feature switches |
-| `puzzles.json` | The puzzles, in launch order (edit this) |
+| `api/_puzzles.json` | The puzzles, in launch order (edit this). Never served to browsers: `api/puzzle.js` sends one day at a time |
 | `js/puzzles.js` | Generated from `puzzles.json` by `node tools/build-puzzles.mjs` |
 | `js/daily.js` | Dates, puzzle numbers, answer matching |
 | `js/store.js` | Progress and stats saved on the device |

@@ -27,8 +27,11 @@
 
   /* ---------- a day's game ---------- */
 
-  function openDay(num) {
-    n = num; P = BY.puzzle(n); G = store.game(n); newDay = false; shownClues = 0;
+  async function openDay(num) {
+    let p;
+    try { p = await BY.loadPuzzle(num); }
+    catch (e) { say("Glubbo couldn't fetch tonight's puzzle. Check your connection and refresh the page.", true); return; }
+    n = num; P = p; G = store.game(n); newDay = false; shownClues = 0;
     say("");
     // First visit with a puzzle to play: show How to play, and start the clock only when it closes.
     if (!helpSeen() && live() && !G.t0) { gate = true; $("helpClose").textContent = "Start"; openHelp(); }

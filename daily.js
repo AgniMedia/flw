@@ -38,16 +38,25 @@
     return new Date(y, m - 1, d).getTime() - now();
   }
 
-  // Puzzle #n. When the list runs out it starts again from #1 (see README: add more before then).
-  function puzzle(n) {
-    const list = window.PUZZLES;
-    const i = (n - 1) % list.length;
-    if (n > list.length && !puzzle.warned) {
-      puzzle.warned = true;
-      console.warn("Famous Last Words: puzzle list exhausted, repeating from #1. Add more to puzzles.json.");
+  // Puzzle #n comes from the server one day at a time (api/puzzle.js), so future answers never reach the browser.
+  const cache = {};
+  const dateFor = n => {   // the calendar date of puzzle #n
+    const [y, m, d] = C.LAUNCH_DATE.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d + n - 1)).toISOString().slice(0, 10);
+  };
+  async function loadPuzzle(n) {
+    if (cache[n]) return cache[n];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r = await fetch("/api/puzzle?date=" + dateFor(n));
+        if (r.ok) { const j = await r.json(); if (j.puzzle) return (cache[n] = j.puzzle); }
+        if (r.status === 403 || r.status === 400) break;   // asked too early: no point retrying
+      } catch (e) { /* offline or blocked: retry */ }
+      await new Promise(ok => setTimeout(ok, 800 * (attempt + 1)));
     }
-    return list[i];
+    throw new Error("puzzle " + n + " unavailable");
   }
+  const puzzle = n => cache[n];
 
   function msToMidnight() {
     const t = now(), d = new Date(t);
@@ -81,6 +90,6 @@
   };
 
   window.BY = Object.assign(window.BY || {}, {
-    local, qs, now, stepMs, dayIndex, todayNumber, prelaunch, winter, msToLaunch, puzzle, msToMidnight, clean, matches, fmtTime, fmtClock
+    local, qs, now, stepMs, dayIndex, todayNumber, prelaunch, winter, msToLaunch, puzzle, loadPuzzle, msToMidnight, clean, matches, fmtTime, fmtClock
   });
 })();

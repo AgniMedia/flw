@@ -1,6 +1,7 @@
-// Rebuilds js/puzzles.js from puzzles.json (the file to edit).  node tools/build-puzzles.mjs
-import { readFileSync, writeFileSync } from "node:fs";
-const list = JSON.parse(readFileSync("puzzles.json", "utf8"));
+// Checks api/_puzzles.json (the puzzle list the server reads). Run: node build-puzzles.mjs
+// There is no build step any more: the server sends one puzzle a day from that file.
+import { readFileSync } from "node:fs";
+const list = JSON.parse(readFileSync("api/_puzzles.json", "utf8"));
 const bad = [];
 list.forEach((p, i) => {
   if (p.n !== i + 1) bad.push(`item ${i + 1} has n=${p.n}`);
@@ -9,5 +10,4 @@ list.forEach((p, i) => {
   if (!p.answers?.length) bad.push(`#${p.n}: needs answers`);
 });
 if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
-writeFileSync("js/puzzles.js", "/* Generated from puzzles.json. Edit that file, then run node tools/build-puzzles.mjs. Order = launch order: puzzle #1 is the first item. */\nwindow.PUZZLES = " + JSON.stringify(list) + ";\n");
-console.log(list.length + " puzzles written to js/puzzles.js");
+console.log(list.length + " puzzles OK");
