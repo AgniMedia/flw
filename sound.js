@@ -2,7 +2,7 @@
    Browsers only allow sound after the player has tapped or typed, which every sound here follows. */
 (function () {
   const store = () => window.BY && window.BY.store;
-  let ctx = null, master = null, noiseBuf = null;
+  let ctx = null, master = null, noiseBuf = null, gestured = false;
 
   const on = () => { const s = store(); return !(s && s.prefs && s.prefs.sound === false); };
 
@@ -23,7 +23,7 @@
     } catch (e) { return false; }
   }
   // the first tap or key press unlocks audio for the whole visit
-  const unlock = () => { if (on()) ready(); };
+  const unlock = () => { gestured = true; if (on()) ready(); };
   addEventListener("pointerdown", unlock, { passive: true });
   addEventListener("keydown", unlock);
 
@@ -46,6 +46,48 @@
     o.connect(g); g.connect(master); o.start(at); o.stop(at + dur + 0.05);
   }
   const play = fn => { if (ready()) fn(ctx.currentTime + 0.01); };
+
+  /* Dread while you think: waves on the shore and a low drone that deepens with every step he takes.
+     Quiet by design; it fades out when the round ends, the page is hidden, or the sound is muted. */
+  let amb = null;
+  const LEVELS = [   // per step: drone volume, drone pitch, wave volume
+    [0.000, 55, 0.05], [0.030, 52, 0.06], [0.050, 49, 0.065], [0.075, 46, 0.07], [0.09, 44, 0.07]
+  ];
+  function ambient(step) {
+    if (!gestured || !ready()) return;
+    const t = ctx.currentTime, [dv, df, wv] = LEVELS[Math.max(0, Math.min(4, step))];
+    if (!amb) {
+      const out = ctx.createGain(); out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(1, t + 2); out.connect(master);
+      // waves: filtered noise, swelling and falling every eight seconds or so
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
+      const wg = ctx.createGain(); wg.gain.value = wv;
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.12;
+      const lfoAmt = ctx.createGain(); lfoAmt.gain.value = wv * 0.8;
+      lfo.connect(lfoAmt); lfoAmt.connect(wg.gain);
+      src.connect(lp); lp.connect(wg); wg.connect(out);
+      // the drone: two low notes a hair apart, so they beat slowly
+      const dg = ctx.createGain(); dg.gain.value = 0.0001; dg.connect(out);
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+      o1.type = "sine"; o2.type = "triangle"; o1.frequency.value = df; o2.frequency.value = df * 1.5 + 0.7;
+      o1.connect(dg); o2.connect(dg);
+      [src, lfo, o1, o2].forEach(n => n.start(t));
+      amb = { out, wg, lfoAmt, dg, o1, o2, nodes: [src, lfo, o1, o2], step: -1 };
+    }
+    if (amb.step === step) return;
+    amb.step = step;
+    amb.dg.gain.setTargetAtTime(Math.max(dv, 0.0001), t, 1.2);
+    amb.o1.frequency.setTargetAtTime(df, t, 1.5);
+    amb.o2.frequency.setTargetAtTime(df * 1.5 + 0.7, t, 1.5);
+    amb.wg.gain.setTargetAtTime(wv, t, 1.5); amb.lfoAmt.gain.setTargetAtTime(wv * 0.8, t, 1.5);
+  }
+  function ambientStop() {
+    if (!amb || !ctx) return;
+    const a = amb, t = ctx.currentTime; amb = null;
+    a.out.gain.cancelScheduledValues(t); a.out.gain.setValueAtTime(Math.max(a.out.gain.value, 0.0001), t);
+    a.out.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+    a.nodes.forEach(n => { try { n.stop(t + 0.9); } catch (e) {} });
+  }
 
   const S = {
     // Glubbo eats a wrong word: three crunchy bites and a gulp
@@ -94,10 +136,17 @@
       noise(t + 0.2, 0.1, { f0: 800, f1: 300, q: 1.2, vol: 0.5 });
       tone(t + 0.3, 0.55, { wave: "sawtooth", f0: 95, f1: 60, vol: 0.12, attack: 0.05 });
     }),
-    // last seconds of the clock: a quiet tick
-    tick: () => play(t => tone(t, 0.04, { wave: "square", f0: 1800, vol: 0.04, attack: 0.002 })),
+    // last seconds of the clock: a heartbeat, lub-dub
+    heart: () => play(t => {
+      tone(t, 0.12, { f0: 70, f1: 42, vol: 0.5, attack: 0.004 });
+      tone(t + 0.17, 0.1, { f0: 62, f1: 40, vol: 0.32, attack: 0.004 });
+      // phone speakers can't play those low notes: a softer, higher thump on top keeps it audible
+      tone(t, 0.09, { wave: "triangle", f0: 170, f1: 95, vol: 0.16, attack: 0.004 });
+      tone(t + 0.17, 0.08, { wave: "triangle", f0: 150, f1: 90, vol: 0.1, attack: 0.004 });
+    }),
+    ambient, ambientStop,
     on,
-    set(v) { const s = store(); if (!s) return; s.prefs.sound = !!v; s.save(); if (v) ready(); }
+    set(v) { const s = store(); if (!s) return; s.prefs.sound = !!v; s.save(); if (v) ready(); else ambientStop(); }
   };
 
   window.BY = Object.assign(window.BY || {}, { sound: S });

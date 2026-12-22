@@ -15,7 +15,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   let src = "direct";   // "share" when they arrived on a shared result's link (/s)
-  let gate = false, lastTick = 0;   // true while the first-visit How to play box holds the clock
+  let gate = false, lastBeat = 0;   // true while the first-visit How to play box holds the clock
   let n = 0, P = null, G = null, busy = false, pending = false, synced = false, newDay = false, shownClues = 0, labelTimer = 0, nextText = "";
 
   const coarse = matchMedia("(pointer:coarse)");
@@ -60,6 +60,7 @@
 
   // Away from the game (another app, another tab, or closed): the clock waits for you.
   function pauseClock() {
+    snd.ambientStop();
     if (!G || !live() || !G.t0 || G.pausedAt) return;
     G.pausedAt = BY.now(); store.save();
   }
@@ -98,6 +99,8 @@
 
   function end(result) {
     G.result = result; G.t1 = BY.now();
+    snd.ambientStop();
+    $("stage").classList.remove("urgent", "hurry");
     if (result === 1) {
       G.winStage = Math.min(G.steps.length, 4);
       BY.track("won", { n, first: visit().first, stage: G.winStage, seconds: Math.round(played() / 1000) });
@@ -276,9 +279,18 @@
     $("tfill").style.transform = `scaleX(${(left / BY.stepMs).toFixed(4)})`;
     const secs = Math.ceil(left / 1000);
     $("tlabel").textContent = `Glubbo will find you in ${secs}s`;
-    if (G.t0 && !busy && secs <= 5 && secs > 0 && secs !== lastTick) snd.tick();   // the last five seconds tick
-    lastTick = secs;
-    $("tbar").classList.toggle("urgent", left < 8000);
+    // dread: the soundtrack follows his step; the last 8 seconds get a heartbeat that speeds up
+    const going = G.t0 && !G.pausedAt && !document.hidden;
+    if (going) snd.ambient(G.steps.length);
+    const urgent = G.t0 && left < 8000, hurry = G.t0 && left < 4000;
+    if (going && !busy && urgent && left > 0 && BY.now() - lastBeat >= (hurry ? 600 : 1000)) { snd.heart(); lastBeat = BY.now(); }
+    $("tbar").classList.toggle("urgent", !!urgent);
+    $("tbar").classList.toggle("hurry", !!hurry);
+    $("stage").classList.toggle("urgent", !!urgent);
+    $("stage").classList.toggle("hurry", !!hurry);
+    // the lamp struggles as he gets close
+    const p = G.steps.length, chance = (p >= 3 ? 0.03 : p >= 2 ? 0.012 : 0) + (urgent && p >= 1 ? 0.02 : 0);
+    if (going && !busy && Math.random() < chance) S.flick();
   }
 
   /* ---------- before puzzle #1 ---------- */
