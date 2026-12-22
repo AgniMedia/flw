@@ -49,6 +49,14 @@
 
   const S = {
     // Glubbo eats a wrong word: three crunchy bites and a gulp
+    // you said it out loud: a soft voice with an echo off the water, then his ears flick up
+    voice: () => play(t => {
+      [0, 0.16, 0.32].forEach((d, i) => {
+        tone(t + d, 0.16, { wave: "triangle", f0: 250, f1: 200, vol: 0.2 * Math.pow(0.45, i) });
+        tone(t + d, 0.16, { f0: 750, f1: 600, vol: 0.05 * Math.pow(0.45, i) });
+      });
+      tone(t + 0.28, 0.08, { f0: 900, f1: 1500, vol: 0.09 });
+    }),
     munch: () => play(t => {
       [0, 0.11, 0.22].forEach((d, i) => {
         noise(t + d, 0.07, { f0: 1500 - i * 180, f1: 700, q: 1.4, vol: 0.55 });

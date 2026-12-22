@@ -2,7 +2,7 @@
 (function () {
   const C = window.BY_CONFIG, BY = window.BY;
   const KEY = C.STORAGE_KEY;
-  let mem = { v: 1, games: {}, prefs: { calm: false } };
+  let mem = { v: 1, games: {}, prefs: {} };
 
   let first = true;
   function load() {
@@ -10,7 +10,7 @@
       if (first && BY.qs.has("fresh")) localStorage.removeItem(KEY);
       first = false;
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && s.v === 1 && s.games) mem = { v: 1, games: s.games, prefs: Object.assign({ calm: false }, s.prefs) };
+      if (s && s.v === 1 && s.games) mem = { v: 1, games: s.games, prefs: Object.assign({}, s.prefs) };
     } catch (e) { /* private mode or blocked storage: play without saving */ }
     return mem;
   }
@@ -23,10 +23,10 @@
   }
 
   // A game record:
-  // { n, t0, t1, nextAt, calm, result: 0 live | 1 won | -1 lost, winStage,
+  // { n, t0, t1, nextAt, result: 0 live | 1 won | -1 lost, winStage,
   //   steps: [{ k: "guess" | "reveal" | "clock", w?: "WORD", at }], close: ["WORD"] }
   function game(n) {
-    return mem.games[n] || (mem.games[n] = { n, t0: 0, t1: 0, nextAt: 0, calm: false, result: 0, winStage: null, steps: [], close: [] });
+    return mem.games[n] || (mem.games[n] = { n, t0: 0, t1: 0, nextAt: 0, result: 0, winStage: null, steps: [], close: [] });
   }
 
   function stats(todayN) {

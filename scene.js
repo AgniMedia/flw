@@ -9,6 +9,7 @@
     spell(word, fromEl, pos)         the right word glows and flies at him as sparkles (Promise)
     creep(elapsedMs, totalMs)        restart the slow creep within the current stage
     sulk(), banish(pos)              the win: a sulky face, then a poof and a splash (Promises)
+    hear(fromEl)                     a wrong word is spoken: ripples, ears up, he turns to you (Promise)
     wiggle(), lick()                 little moods after it moves closer or eats
     setStrip(on)                     keyboard open: keep its face in the thin strip
     devour()                         the loss sequence (Promise)
@@ -371,6 +372,28 @@ ${eye(-23)}${eye(23)}
     g.style.animationDelay = -Math.min(elapsed, total) + "ms";
   }
 
+  // A wrong word is said out loud: sound ripples out from it, his ears prick up and he snaps round to face you.
+  function hear(fromEl) {
+    if (reduced()) return Promise.resolve();
+    const b = fromEl.getBoundingClientRect();
+    const r = document.createElement("div");
+    r.className = "ripple"; r.innerHTML = "<i></i><i></i><i></i>";
+    r.style.transform = `translate(${b.left + Math.min(b.width / 2, 90)}px,${b.top + b.height / 2}px)`;
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 1000);
+    // a cartoon "!" over his head, the same size however far away he is (not when he's behind you, out of sight)
+    const head = root.querySelector(".dark .hd"), h = head && head.getBoundingClientRect(), stage = root.getBoundingClientRect();
+    if (h && h.width > 0 && h.bottom > stage.top && h.top < stage.bottom) {
+      const x = document.createElement("div");
+      x.className = "alert"; x.textContent = "!";
+      x.style.transform = `translate(${h.left + h.width / 2}px,${Math.max(stage.top + 4, h.top - 6)}px)`;
+      document.body.appendChild(x);
+      setTimeout(() => x.remove(), 1100);
+    }
+    mood("hear", 1100);
+    return new Promise(done => setTimeout(done, 560));
+  }
+
   // The word lifts off the input and is swallowed.
   function feed(word, fromEl, pos) {
     return new Promise(done => {
@@ -521,5 +544,5 @@ ${eye(-23)}${eye(23)}
     await wait(300);
   }
 
-  BY.scene = { mount, show, setWinter, cut, feed, spell, creep, sulk, banish, wiggle, lick, setStrip, devour, label, flick, reduced };
+  BY.scene = { mount, show, setWinter, cut, hear, feed, spell, creep, sulk, banish, wiggle, lick, setStrip, devour, label, flick, reduced };
 })();

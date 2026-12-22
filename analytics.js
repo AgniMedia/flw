@@ -1,8 +1,8 @@
 /*
   Analytics hooks. Off until BY_CONFIG.ANALYTICS.provider is set: no script loads and nothing is sent.
   Events (brief section 11):
-    started, won {stage, seconds, calm}, lost {calm}, reveal, clock_step, close_guess,
-    calm_on, share_click {method: "native" | "copy", won}, help_open. Every event also carries zone (time-zone region).
+    started, won {stage, seconds}, lost, reveal, clock_step, close_guess,
+    share_click {method: "native" | "copy", won}, help_open. Every event also carries zone (time-zone region).
     Country: Umami and Vercel both record it for every visit from their own lookup, and events
     can be filtered by it, so the game never looks up players' locations itself.
 */

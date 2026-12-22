@@ -3,7 +3,7 @@
   const C = window.BY_CONFIG, BY = window.BY, S = BY.scene, store = BY.store, snd = BY.sound;
   const STAGES = ["On the horizon", "In the water", "On the sand", "Under the lamp", "Behind you"];
   const WHERE = ["On the horizon", "In the water", "On the sand", "Under the lamp", "At my back"];
-  const LINES = ["", "He heard you.", "He's closer.", "Don't look away.", "Glubbo's gone. No. He's behind you."];
+  const LINES = ["", "He's coming.", "He's closer.", "Don't look away.", "Glubbo's gone. No. He's behind you."];
   const ALT = [
     "A moonlit beach at night. Glubbo, a small round teal sea creature with big eyes, stands far out on the water.",
     "Glubbo is wading in towards the shore, looking around.",
@@ -19,12 +19,10 @@
   let n = 0, P = null, G = null, busy = false, pending = false, synced = false, newDay = false, shownClues = 0, labelTimer = 0, nextText = "";
 
   const coarse = matchMedia("(pointer:coarse)");
-  const calm = () => !!store.prefs.calm;
   const live = () => !!G && G.result === 0;
   const pos = () => (G.result === 1 ? G.winStage : Math.min(G.steps.length, 4));
   const eaten = () => G.steps.filter(s => s.k === "guess").map(s => s.w);
   const played = () => G.t1 - G.t0 - (G.pause || 0);   // time on the puzzle, not counting time away
-  const lastStepAt = () => (G.steps.length ? G.steps[G.steps.length - 1].at : G.t0);
   const say = (t, warn) => { const m = $("msg"); m.textContent = t; m.classList.toggle("warn", !!warn); if ($("hint")) $("hint").classList.toggle("off", !!t); };
 
   /* ---------- a day's game ---------- */
@@ -54,7 +52,7 @@
   // The clock starts at first sight: not while the page loads in a hidden tab.
   function begin() {
     if (G.t0 || document.hidden || gate) return false;
-    G.t0 = BY.now(); G.nextAt = G.t0 + BY.stepMs; G.calm = calm();
+    G.t0 = BY.now(); G.nextAt = G.t0 + BY.stepMs;
     store.save();
     BY.track("started", Object.assign({ n, src }, visit()));
     return true;
@@ -62,19 +60,19 @@
 
   // Away from the game (another app, another tab, or closed): the clock waits for you.
   function pauseClock() {
-    if (!G || !live() || calm() || !G.t0 || G.pausedAt) return;
+    if (!G || !live() || !G.t0 || G.pausedAt) return;
     G.pausedAt = BY.now(); store.save();
   }
   function resumeClock(quiet) {
     if (!G || !G.pausedAt) return;
-    if (live() && !calm()) { const away = Math.max(0, BY.now() - G.pausedAt); G.nextAt += away; G.pause = (G.pause || 0) + away; }
+    if (live()) { const away = Math.max(0, BY.now() - G.pausedAt); G.nextAt += away; G.pause = (G.pause || 0) + away; }
     G.pausedAt = 0; store.save();
     if (!quiet && live() && !busy) render();
   }
 
   // Steps the clock owes: one normally, several if the tab was closed or asleep.
   function catchUp() {
-    if (!live() || calm() || busy || !G.t0 || document.hidden) return;
+    if (!live() || busy || !G.t0 || document.hidden) return;
     const now = BY.now();
     let due = 0, next = G.nextAt;
     while (next <= now && G.steps.length < 5) { G.steps.push({ k: "clock", at: next }); due++; next += BY.stepMs; }
@@ -93,7 +91,7 @@
     G.steps.push(word ? { k: kind, w: word, at: now } : { k: kind, at: now });
     G.nextAt = now + BY.stepMs;
     if (G.steps.length >= 5) end(-1);
-    else say(word ? `Glubbo ate it. ${LINES[Math.min(G.steps.length, 4)]}` : LINES[Math.min(G.steps.length, 4)], true);
+    else say(word ? `Glubbo heard that, and ate it. ${LINES[Math.min(G.steps.length, 4)]}` : LINES[Math.min(G.steps.length, 4)], true);
     store.save();
     advance(word);
   }
@@ -102,9 +100,9 @@
     G.result = result; G.t1 = BY.now();
     if (result === 1) {
       G.winStage = Math.min(G.steps.length, 4);
-      BY.track("won", { n, first: visit().first, stage: G.winStage, seconds: Math.round(played() / 1000), calm: !!G.calm });
+      BY.track("won", { n, first: visit().first, stage: G.winStage, seconds: Math.round(played() / 1000) });
     } else {
-      BY.track("lost", { n, first: visit().first, calm: !!G.calm });
+      BY.track("lost", { n, first: visit().first });
     }
     say("");
     BY.worldFed.reportEaten(n, eaten());
@@ -114,7 +112,7 @@
   async function advance(word) {
     busy = true;
     const from = Math.min(Math.max(G.steps.length - 1, 0), 4);
-    if (word) { await S.feed(word, $("guess"), from); snd.munch(); S.lick(); }
+    if (word) { snd.voice(); await S.hear($("guess")); await S.feed(word, $("guess"), from); snd.munch(); S.lick(); }
     if (G.result === -1) {
       render({ holdEnd: true });
       snd.devour();
@@ -195,10 +193,8 @@
 
     $("form").hidden = over;
     $("hint").hidden = over;
-    $("hint").textContent = calm()
-      ? "With every wrong guess Glubbo takes a step and you see the next clue. Close guesses are free."
-      : `Every ${Math.round(BY.stepMs / 1000)} seconds, or with every wrong guess, Glubbo takes a step and you see the next clue. Close guesses are free.`;
-    $("tbar").hidden = over || calm();
+    $("hint").textContent = `Every ${Math.round(BY.stepMs / 1000)} seconds, or with every wrong word he hears, Glubbo takes a step and you see the next clue. Close guesses are only whispers, so they're free.`;
+    $("tbar").hidden = over;
 
     S.show(p, phase, { instant: o.instant });
     $("stage").setAttribute("aria-label", over ? (G.result === 1 ? "Glubbo went poof and splashed back into the sea, and dawn is coming up." : "Glubbo's jaws snapped shut over you.") : ALT[p]);
@@ -207,7 +203,7 @@
     else if (p === 4 && o.fresh && !S.reduced()) { S.label("Where did he go?"); labelTimer = setTimeout(() => S.label("Behind you"), 1600); }
     else S.label(STAGES[p]);
 
-    if (!over && p < 4) S.creep(!G.t0 ? 0 : calm() ? BY.now() - lastStepAt() : BY.stepMs - (G.nextAt - BY.now()), BY.stepMs);
+    if (!over && p < 4) S.creep(!G.t0 ? 0 : BY.stepMs - (G.nextAt - BY.now()), BY.stepMs);
     clock();
 
     if (over && !o.holdEnd) renderEnd();
@@ -224,7 +220,6 @@
     let line;
     if (won) line = `Banished Glubbo on clue ${G.winStage + 1} · ${BY.fmtTime(played())}`;
     else line = "🐙 Glubbo ate me " + (fedN ? `(fed him ${fedN} word${fedN === 1 ? "" : "s"})` : "(didn't say a word)");
-    if (G.calm) line += " (calm)";
     return `${C.SHARE_NAME} #${n}\n${row}\n${line}\n${C.DOMAIN}/s`;
   }
 
@@ -276,7 +271,7 @@
   }
 
   function clock() {
-    if (!live() || calm()) return;
+    if (!live()) return;
     const left = G.t0 ? Math.max(0, G.nextAt - BY.now()) : BY.stepMs;
     $("tfill").style.transform = `scaleX(${(left / BY.stepMs).toFixed(4)})`;
     const secs = Math.ceil(left / 1000);
@@ -321,7 +316,7 @@
     if (!live()) { nextLine(); return; }
     if (!G.t0 && begin()) render();
     clock();
-    if (!calm() && !busy && G.nextAt <= BY.now()) catchUp();
+    if (!busy && G.nextAt <= BY.now()) catchUp();
   }
 
   /* ---------- input ---------- */
@@ -343,7 +338,7 @@
     if (BY.solvesAsPhrase(v, P)) { win(P.answers[0]); return; }   // the whole phrase: they've got it
     if (BY.matches(v, P.close)) {
       G.close.push(v); store.save(); snd.close();
-      say(`${v} is close. It costs nothing, but it isn't the word.`);
+      say(`${v} is close. You only whispered it, so Glubbo didn't hear. Not quite the word, though.`);
       BY.track("close_guess", { n });
       return focusInput();
     }
@@ -400,30 +395,21 @@
   }
 
   function openHelp() {
-    $("calm").checked = calm();
+    $("helpSecs").textContent = Math.round(BY.stepMs / 1000);
     openDlg($("help"));
     $("helpClose").focus({ preventScroll: true });
     $("help").scrollTop = 0;   // start at the title, even on short phones
     BY.track("help_open");
   }
 
-  function setCalm() {
-    store.prefs.calm = $("calm").checked;
-    if (calm()) BY.track("calm_on");
-    if (G && live()) {
-      if (calm()) G.calm = true;
-      else G.nextAt = BY.now() + BY.stepMs;
-    }
-    store.save();
-    if (busy) pending = true; else if (G) render();
-  }
 
   function openStats() {
     const st = store.stats(BY.todayNumber());
     $("statsNums").innerHTML = [[st.played, "Played"], [st.winPct + "%", "Banished"], [st.current, "Streak"], [st.longest, "Best streak"]]
       .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
     const max = Math.max(1, ...st.byStage);
-    $("statsDist").innerHTML = STAGES.map((s, i) => `<li><span>${WHERE[i]}</span><i><u style="transform:scaleX(${(st.byStage[i] / max).toFixed(3)})"></u><em>${st.byStage[i]}</em></i></li>`).join("");
+    const tn = store.game(BY.todayNumber()), now = tn && tn.result === 1 ? tn.winStage : -1;
+    $("statsDist").innerHTML = STAGES.map((s, i) => `<li${i === now ? ' class="now"' : ""}><span>${WHERE[i]}</span><i><u style="transform:scaleX(${(st.byStage[i] / max).toFixed(3)})"></u><em>${st.byStage[i]}</em></i></li>`).join("");
     for (const d of document.querySelectorAll("dialog[open]")) closeDlg(d);
     openDlg($("statsDlg"));
     $("statsClose").focus();
@@ -472,7 +458,6 @@
       d.addEventListener("close", focusInput);
       d.addEventListener("click", e => { if (e.target === d) closeDlg(d); });  // the backdrop: the dialog has no padding of its own
     }
-    $("calm").addEventListener("change", setCalm);
     $("shareBtn").addEventListener("click", share);
     $("soundBtn").addEventListener("click", () => { snd.set(!snd.on()); soundIcon(); });
     for (const [id, method] of [["toWa", "whatsapp"], ["toX", "x"], ["toMail", "email"]])

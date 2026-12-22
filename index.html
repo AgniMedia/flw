@@ -86,7 +86,7 @@
     <button class="btn" type="submit" id="guessBtn">Guess</button>
   </form>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  <p class="hint" id="hint">Every 25 seconds, or with every wrong guess, Glubbo takes a step and you see the next clue. Close guesses are free.</p>
+  <p class="hint" id="hint">Every 25 seconds, or with every wrong word he hears, Glubbo takes a step and you see the next clue. Close guesses are only whispers, so they're free.</p>
   <p class="fed" id="fed" hidden></p>
   <p class="vh" id="sr" aria-live="polite"></p>
 </main>
@@ -98,13 +98,12 @@
     <li>Five clues appear one at a time. Find the one word that links them all.
       <div class="ex" aria-label="Example: fire, police and train all link to station"><span>FIRE</span><span>POLICE</span><span>TRAIN</span><span aria-hidden="true">→</span><b>STATION</b></div>
       <small class="exnote">The link can be a phrase (fire station), something they all have (a clock has hands), or a kind of thing (Mars is a planet).</small></li>
-    <li>Type one word. A close guess is free.</li>
-    <li>Glubbo is searching for you. If you take too long, or guess wrong, he comes a step closer and you see the next clue.</li>
-    <li>He eats every wrong word you give him.</li>
+    <li>Type one word. Glubbo hunts by sound: he hears every wrong word, eats it, and comes a step closer.</li>
+    <li>A close guess is only a whisper. He can't hear it, so it's free.</li>
+    <li>Take too long and he finds you anyway: every <span id="helpSecs">25</span> seconds he comes a step closer. Each step shows you the next clue.</li>
     <li>Five steps and he's behind you. The right word is the one he can't stand: say it and he's banished.</li>
   </ol>
   <small>A new one every night at midnight, the same for everyone.</small>
-  <label class="calmrow"><input type="checkbox" id="calm"> Calm mode: no clock, only mistakes bring Glubbo closer</label>
   <div class="row">
     <button class="btn" type="button" id="helpClose">Back to it</button>
     <button class="btn ghost" type="button" id="helpStats">Stats</button>
