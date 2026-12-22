@@ -338,7 +338,11 @@ ${eye(-23)}${eye(23)}
     aim();
   }
 
-  function label(t) { labelEl.textContent = t; }
+  function label(t) {
+    if (labelEl.textContent === t) return;
+    labelEl.textContent = t;
+    labelEl.classList.remove("flash"); void labelEl.offsetWidth; labelEl.classList.add("flash");
+  }
 
   function shake() {
     if (reduced()) return;

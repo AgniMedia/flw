@@ -12,7 +12,7 @@ window.BY_CONFIG = {
   CREATURE: "Glubbo",               // the mascot's name
   TAGLINE: "Guess the word before Glubbo eats you.",
   DESCRIPTION: "A daily guessing game with Glubbo on your tail. Five clues, one word that links them.",
-  LAUNCH_DATE: "2026-12-25",        // local date of puzzle #1 (YYYY-MM-DD); before it, a countdown shows
+  LAUNCH_DATE: "2026-12-23",        // local date of puzzle #1 (YYYY-MM-DD); before it, a countdown shows
   STEP_SECONDS: 30,                 // how long before it takes a step on its own
   STORAGE_KEY: "flw:v1",            // bump the version if the saved format ever changes
 
@@ -26,7 +26,7 @@ window.BY_CONFIG = {
   },
 
   // Launch-week winter look (snow, frosty lamp, snowy shore), by the player's local date, inclusive.
-  WINTER_FROM: "2026-12-25",
+  WINTER_FROM: "2026-12-23",
   WINTER_TO: "2027-01-06",
 
   // Later features. Leave false until they are built and switched on.

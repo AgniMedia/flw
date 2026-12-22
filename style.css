@@ -342,3 +342,27 @@ dialog small { display: block; color: var(--dim); font-size: 14px; margin-bottom
 @keyframes fall { from { transform: translate(0, -102%); } to { transform: translate(var(--x), 2%); } }
 .app.kb .snow i:nth-child(2n) { display: none; }
 @media (prefers-reduced-motion: reduce) { .snow i { animation: none; transform: translateY(var(--y)); } }
+
+/* --- Dec 22 tweaks --- */
+/* Caption on the beach: shows for a moment when Glubbo moves, then fades so he stays visible. Stays on at the end. */
+.where { color: transparent; text-shadow: none; }
+.where.flash { animation: whereflash 2.2s ease forwards; }
+.stage[data-phase=won] .where, .stage[data-phase=lost] .where { animation: none; text-shadow: 0 2px 14px #000, 0 0 2px #000; }
+.stage[data-phase=won] .where { color: #ffd9b0; }
+.stage[data-phase=lost] .where { color: var(--red); }
+@keyframes whereflash {
+  0%   { color: rgba(238,243,240,0); text-shadow: 0 2px 14px rgba(0,0,0,0), 0 0 2px rgba(0,0,0,0); }
+  12%, 65% { color: rgba(238,243,240,1); text-shadow: 0 2px 14px rgba(0,0,0,1), 0 0 2px rgba(0,0,0,1); }
+  100% { color: rgba(238,243,240,0); text-shadow: 0 2px 14px rgba(0,0,0,0), 0 0 2px rgba(0,0,0,0); }
+}
+@media (prefers-reduced-motion: reduce) { .where.flash { animation: none; color: var(--ink); text-shadow: 0 2px 14px #000, 0 0 2px #000; } }
+/* Step meter: five bars, no words under them (screen readers still get the names). */
+.meter .track li { font-size: 0; padding-top: 0; line-height: 0; }
+/* Desktop: wider column, beach keeps its shape, page scrolls on short screens instead of squashing it; one moon only. */
+@media (min-width: 760px) and (pointer: fine) {
+  body { overflow-y: auto; background:
+    linear-gradient(#05090c 0%, #0d1a20 38%, #22363d 55%, #4d646b 55.1%, #1b2d34 55.3%, #0a1418 76%, #2b3536 76.3%, #1b2425 86%, #0c1213 100%) fixed; }
+  .app { max-width: 600px; height: auto; min-height: 100vh; min-height: 100dvh; }
+  .stage { flex: none; aspect-ratio: 16 / 9; height: auto; max-height: none; min-height: 0; }
+  .play, .app.over .play { max-height: none; overflow: visible; }
+}
