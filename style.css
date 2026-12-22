@@ -388,3 +388,15 @@ dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 /* header buttons: sound and how to play */
 .tools { display: flex; gap: 8px; align-items: center; }
 .round svg { display: block; margin: auto; }
+/* Searching, Dec 23: he looks around most of the time. The face slides across the body (a three-quarter turn),
+   the ears shift the other way, the head tilts and the eyes peer up and down. Brief checks back to the middle. */
+.world.live:not(.sulk) .hd { animation: search2 8s ease-in-out infinite; }
+.world.live:not(.sulk) .face { animation: turn 8s ease-in-out infinite; }
+.world.live:not(.sulk) .ears { animation: ears 8s ease-in-out infinite; }
+.world.live:not(.sulk) .look { animation: look2 8s ease-in-out infinite; }
+@keyframes search2 { 0%, 6% { transform: rotate(0); } 16%, 36% { transform: rotate(-11deg); } 44%, 48% { transform: rotate(0); } 58%, 78% { transform: rotate(12deg); } 86%, 100% { transform: rotate(0); } }
+@keyframes turn { 0%, 6% { transform: none; } 16%, 36% { transform: translateX(-11px); } 44%, 48% { transform: none; } 58%, 78% { transform: translateX(11px); } 86%, 100% { transform: none; } }
+@keyframes ears { 0%, 6% { transform: none; } 16%, 36% { transform: translateX(4px); } 44%, 48% { transform: none; } 58%, 78% { transform: translateX(-4px); } 86%, 100% { transform: none; } }
+@keyframes look2 { 0%, 6% { transform: none; } 16% { transform: translate(-7px, 0); } 26% { transform: translate(-7px, -4px); } 33% { transform: translate(-6px, 3px); } 40% { transform: translate(-6px, 2px); } 44%, 48% { transform: none; } 58% { transform: translate(7px, 0); } 66% { transform: translate(7px, -4px); } 74% { transform: translate(6px, 3px); } 80% { transform: translate(6px, 2px); } 86%, 100% { transform: none; } }
+/* up close he stops searching and stares at you */
+.world.live.s3 .hd, .world.live.s3 .face, .world.live.s3 .ears, .world.live.s3 .look { animation: none; }

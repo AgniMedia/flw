@@ -79,10 +79,11 @@
         <g class="tents" fill="${SKIN_DARK}">${[[-42, -22, 18], [-21, -14, 7], [0, -11, 0], [21, -14, -7], [42, -22, -18]].map(([x, y, a], i) =>
           `<g transform="rotate(${a} ${x} ${y})"><path class="tent t${i}" d="M${x - 9} ${y}C${x - 10} ${y + 12} ${x - 6} ${y + 19} ${x} ${y + 19}C${x + 6} ${y + 19} ${x + 10} ${y + 12} ${x + 9} ${y}Z"/></g>`).join("")}</g>
         <g class="bob"><g class="hd">
-          <g fill="${SKIN_DARK}"><ellipse cx="-60" cy="-56" rx="9" ry="17" transform="rotate(28 -60 -56)"/><ellipse cx="60" cy="-56" rx="9" ry="17" transform="rotate(-28 60 -56)"/></g>
+          <g class="ears" fill="${SKIN_DARK}"><ellipse cx="-60" cy="-56" rx="9" ry="17" transform="rotate(28 -60 -56)"/><ellipse cx="60" cy="-56" rx="9" ry="17" transform="rotate(-28 60 -56)"/></g>
           <path d="${BODY_D}" fill="${SKIN}"/>
           <ellipse cx="-25" cy="-117" rx="17" ry="8" fill="#5fa3ad" opacity=".45" transform="rotate(-24 -25 -117)"/>
           <path class="rim" d="M0 -136C-40 -136-63 -104-63 -70C-63 -30-37 -8 0 -8" fill="none" stroke="#bfe0e0" stroke-width="2.4"/>
+          <g class="face">
 ${eye(-23)}${eye(23)}
           <g class="hungrylid"><g fill="${SKIN}"><path d="M-41 -116H-4V-99C-16 -101-32 -106-41 -110Z"/><path d="M41 -116H4V-99C16 -101 32 -106 41 -110Z"/></g></g>
           <g class="sulklid" fill="${SKIN}"><path d="M-42 -118H-4V-96L-42 -108Z"/><path d="M42 -118H4V-96L42 -108Z"/></g>
@@ -90,6 +91,7 @@ ${eye(-23)}${eye(23)}
           <g class="sulkmouth"><path d="M-17 -36Q0 -50 17 -36" fill="none" stroke="#120a0a" stroke-width="4.5" stroke-linecap="round"/></g>
           <path class="licktongue" d="M12 -61C18 -76 36 -78 42 -64C38 -57 24 -56 12 -61Z" fill="#c4566c"/>
           <path class="drool" d="M34 -40C34 -32 38 -25 34 -18C30 -25 32 -32 34 -40Z" fill="#bfe0e6"/>
+          </g>
         </g></g>
       </g>`;
   }
