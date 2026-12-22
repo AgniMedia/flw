@@ -388,14 +388,16 @@ dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 .round svg { display: block; margin: auto; }
 /* Searching, Dec 23: he looks around most of the time. The face slides across the body (a three-quarter turn),
    the ears shift the other way, the head tilts and the eyes peer up and down. Brief checks back to the middle. */
-.world.live:not(.sulk) .hd { animation: search2 8s ease-in-out infinite; }
-.world.live:not(.sulk) .face { animation: turn 8s ease-in-out infinite; }
-.world.live:not(.sulk) .ears { animation: ears 8s ease-in-out infinite; }
-.world.live:not(.sulk) .look { animation: look2 8s ease-in-out infinite; }
-@keyframes search2 { 0%, 6% { transform: rotate(0); } 16%, 36% { transform: rotate(-11deg); } 44%, 48% { transform: rotate(0); } 58%, 78% { transform: rotate(12deg); } 86%, 100% { transform: rotate(0); } }
-@keyframes turn { 0%, 6% { transform: none; } 16%, 36% { transform: translateX(-11px); } 44%, 48% { transform: none; } 58%, 78% { transform: translateX(11px); } 86%, 100% { transform: none; } }
-@keyframes ears { 0%, 6% { transform: none; } 16%, 36% { transform: translateX(4px); } 44%, 48% { transform: none; } 58%, 78% { transform: translateX(-4px); } 86%, 100% { transform: none; } }
-@keyframes look2 { 0%, 6% { transform: none; } 16% { transform: translate(-7px, 0); } 26% { transform: translate(-7px, -4px); } 33% { transform: translate(-6px, 3px); } 40% { transform: translate(-6px, 2px); } 44%, 48% { transform: none; } 58% { transform: translate(7px, 0); } 66% { transform: translate(7px, -4px); } 74% { transform: translate(6px, 3px); } 80% { transform: translate(6px, 2px); } 86%, 100% { transform: none; } }
+.world.live:not(.sulk) .hd { animation: search3 10s ease-in-out infinite; }
+.world.live:not(.sulk) .face { animation: turn3 10s ease-in-out infinite; }
+.world.live:not(.sulk) .ears { animation: ears3 10s ease-in-out infinite; }
+.world.live:not(.sulk) .look { animation: look3 10s ease-in-out infinite; }
+/* Dec 23 v2: he only passes the middle on his way from side to side (a glance of about half a second), never holds a stare.
+   Left, right, a half turn back, then a low look the other way. */
+@keyframes search3 { 0% { transform: rotate(0); } 8%, 30% { transform: rotate(-11deg); } 38% { transform: rotate(0); } 46%, 62% { transform: rotate(12deg); } 68% { transform: rotate(5deg); } 72% { transform: rotate(9deg); } 80%, 92% { transform: rotate(-8deg) translateY(2px); } 97%, 100% { transform: rotate(0); } }
+@keyframes turn3 { 0% { transform: none; } 8%, 30% { transform: translateX(-11px); } 38% { transform: none; } 46%, 62% { transform: translateX(11px); } 68% { transform: translateX(5px); } 72% { transform: translateX(9px); } 80%, 92% { transform: translateX(-9px); } 97%, 100% { transform: none; } }
+@keyframes ears3 { 0% { transform: none; } 8%, 30% { transform: translateX(4px); } 38% { transform: none; } 46%, 62% { transform: translateX(-4px); } 68% { transform: translateX(-2px); } 72% { transform: translateX(-3px); } 80%, 92% { transform: translateX(3px); } 97%, 100% { transform: none; } }
+@keyframes look3 { 0% { transform: none; } 8% { transform: translate(-7px, 0); } 16% { transform: translate(-7px, -4px); } 24% { transform: translate(-6px, 3px); } 30% { transform: translate(-6px, 1px); } 38% { transform: translate(0, 0); } 46% { transform: translate(7px, 0); } 54% { transform: translate(7px, -4px); } 62% { transform: translate(6px, 2px); } 68% { transform: translate(4px, 0); } 72% { transform: translate(6px, -2px); } 80% { transform: translate(-6px, 3px); } 92% { transform: translate(-7px, 4px); } 97%, 100% { transform: none; } }
 /* up close he stops searching and stares at you */
 .world.live.s3 .hd, .world.live.s3 .face, .world.live.s3 .ears, .world.live.s3 .look { animation: none; }
 /* end screen: the last-words line sits under the answer; the streak under the countdown */
@@ -425,14 +427,3 @@ dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 .dist li.now i u { background: var(--coral); }
 .dist li.now i em { color: var(--night); font-weight: 800; }
 
-/* Dec 23: dread. Last 8 seconds: the timer pulses and the edges of the beach throb; faster in the last 4. */
-.tbar.urgent { animation: tpulse 1s ease-in-out infinite; }
-.tbar.hurry { animation-duration: .6s; }
-.tbar.urgent span { font-weight: 700; }
-@keyframes tpulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(226,72,61,0); } 18% { box-shadow: 0 0 0 3px rgba(226,72,61,.55); } 50% { box-shadow: 0 0 0 1px rgba(226,72,61,.15); } }
-.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; border-radius: inherit; opacity: 0;
-  background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(160,20,12,.5) 88%, rgba(110,8,4,.8) 100%); }
-.stage.urgent::after { animation: vthrob 1s ease-in-out infinite; }
-.stage.urgent.hurry::after { animation-duration: .6s; }
-@keyframes vthrob { 0%, 100% { opacity: .15; } 18% { opacity: .9; } 55% { opacity: .3; } }
-@media (prefers-reduced-motion: reduce) { .tbar.urgent, .stage.urgent::after { animation: none; } .stage.urgent::after { opacity: .4; } }

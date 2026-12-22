@@ -17,7 +17,7 @@ Plain HTML, CSS and JavaScript with no build step, plus one small Vercel functio
 | `store.js` | Progress, stats and streaks saved on the device |
 | `game.js` | Rules, clock (pauses while the player is away), stages, end screen, sharing |
 | `scene.js` | The beach, Glubbo, the jaws, the banish poof and splash |
-| `sound.js` | Sound effects and the soundtrack (waves, a drone that deepens with each step, a heartbeat in the last 8 seconds), made in the browser |
+| `sound.js` | Sound effects and the soundtrack (waves and a drone that deepens with each step), made in the browser |
 | `analytics.js` | Event hooks, off until a provider is set |
 | `world-fed.js` | Placeholder for "What the world fed it" (later) |
 | `build-puzzles.mjs` | Checks `api/_puzzles.json` for mistakes: `node build-puzzles.mjs` |

@@ -136,14 +136,8 @@
       noise(t + 0.2, 0.1, { f0: 800, f1: 300, q: 1.2, vol: 0.5 });
       tone(t + 0.3, 0.55, { wave: "sawtooth", f0: 95, f1: 60, vol: 0.12, attack: 0.05 });
     }),
-    // last seconds of the clock: a heartbeat, lub-dub
-    heart: () => play(t => {
-      tone(t, 0.12, { f0: 70, f1: 42, vol: 0.5, attack: 0.004 });
-      tone(t + 0.17, 0.1, { f0: 62, f1: 40, vol: 0.32, attack: 0.004 });
-      // phone speakers can't play those low notes: a softer, higher thump on top keeps it audible
-      tone(t, 0.09, { wave: "triangle", f0: 170, f1: 95, vol: 0.16, attack: 0.004 });
-      tone(t + 0.17, 0.08, { wave: "triangle", f0: 150, f1: 90, vol: 0.1, attack: 0.004 });
-    }),
+    // last seconds of the clock: a quiet tick
+    tick: () => play(t => tone(t, 0.04, { wave: "square", f0: 1800, vol: 0.04, attack: 0.002 })),
     ambient, ambientStop,
     on,
     set(v) { const s = store(); if (!s) return; s.prefs.sound = !!v; s.save(); if (v) ready(); else ambientStop(); }
