@@ -1,6 +1,6 @@
 /* The rules: guesses, the clock, stages, win and loss, the result and sharing. */
 (function () {
-  const C = window.BY_CONFIG, BY = window.BY, S = BY.scene, store = BY.store;
+  const C = window.BY_CONFIG, BY = window.BY, S = BY.scene, store = BY.store, snd = BY.sound;
   const STAGES = ["On the horizon", "In the water", "On the sand", "Under the lamp", "Behind you"];
   const WHERE = ["On the horizon", "In the water", "On the sand", "Under the lamp", "At my back"];
   const LINES = ["", "He heard you.", "He's closer.", "Don't look away.", "Glubbo's gone. No. He's behind you."];
@@ -14,7 +14,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  let gate = false;   // true while the first-visit How to play box holds the clock
+  let gate = false, lastTick = 0;   // true while the first-visit How to play box holds the clock
   let n = 0, P = null, G = null, busy = false, pending = false, synced = false, newDay = false, shownClues = 0, labelTimer = 0, nextText = "";
 
   const coarse = matchMedia("(pointer:coarse)");
@@ -89,12 +89,14 @@
   async function advance(word) {
     busy = true;
     const from = Math.min(Math.max(G.steps.length - 1, 0), 4);
-    if (word) { await S.feed(word, $("guess"), from); S.lick(); }
+    if (word) { await S.feed(word, $("guess"), from); snd.munch(); S.lick(); }
     if (G.result === -1) {
       render({ holdEnd: true });
+      snd.devour();
       await S.devour();
       renderEnd();
     } else {
+      snd.step();
       await S.cut(() => render({ fresh: true }));
       S.wiggle();
     }
@@ -115,12 +117,14 @@
     end(1);
     store.save();
     busy = true;
+    snd.spell();
     const spell = S.spell(word, $("guess"), G.winStage);   // reads the box's place before the form hides
     $("form").hidden = true;
     $("hint").hidden = true;
     await spell;
     await S.sulk();
     render({ holdEnd: true });
+    snd.banish();
     await S.banish(G.winStage);
     renderEnd();
     settle();
@@ -242,7 +246,10 @@
     if (!live() || calm()) return;
     const left = G.t0 ? Math.max(0, G.nextAt - BY.now()) : BY.stepMs;
     $("tfill").style.transform = `scaleX(${(left / BY.stepMs).toFixed(4)})`;
-    $("tlabel").textContent = `Glubbo will find you in ${Math.ceil(left / 1000)}s`;
+    const secs = Math.ceil(left / 1000);
+    $("tlabel").textContent = `Glubbo will find you in ${secs}s`;
+    if (G.t0 && !busy && secs <= 5 && secs > 0 && secs !== lastTick) snd.tick();   // the last five seconds tick
+    lastTick = secs;
     $("tbar").classList.toggle("urgent", left < 8000);
   }
 
@@ -301,7 +308,7 @@
     if (G.steps.some(s => s.w && BY.matches(v, [s.w])) || BY.matches(v, G.close)) { say("You already tried that."); return focusInput(); }
     if (BY.matches(v, P.answers)) { win(v); return; }
     if (BY.matches(v, P.close)) {
-      G.close.push(v); store.save();
+      G.close.push(v); store.save(); snd.close();
       say(`${v} is close. It costs nothing, but it isn't the word.`);
       BY.track("close_guess", { n });
       return focusInput();
@@ -348,6 +355,14 @@
     store.save();
     if (G && live() && begin()) render();
     focusInput();
+  }
+
+  // speaker icon: on, or crossed out when muted
+  function soundIcon() {
+    const on = snd.on(), b = $("soundBtn");
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "Sound on. Tap to mute" : "Sound off. Tap to turn on");
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" stroke="none"/>${on ? '<path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`;
   }
 
   function openHelp() {
@@ -425,6 +440,7 @@
     }
     $("calm").addEventListener("change", setCalm);
     $("shareBtn").addEventListener("click", share);
+    $("soundBtn").addEventListener("click", () => { snd.set(!snd.on()); soundIcon(); });
     for (const [id, method] of [["toWa", "whatsapp"], ["toX", "x"], ["toMail", "email"]])
       $(id).addEventListener("click", () => BY.track("share_click", { method, won: G.result === 1 }));
     $("next").addEventListener("click", e => { if (e.target.id === "tonight") openDay(BY.todayNumber()); });
@@ -451,6 +467,7 @@
     $("siteName").textContent = C.SITE_NAME;
     $("tagline").textContent = C.TAGLINE;
     S.mount($("stage"));
+    soundIcon();
     S.setWinter(BY.winter());
     bind();
     if (BY.prelaunch()) waitForLaunch();

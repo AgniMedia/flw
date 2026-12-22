@@ -22,7 +22,7 @@ html, body { height: 100%; }
 body { overflow: hidden; }
 .app { width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; height: var(--vvh, 100dvh); display: flex; flex-direction: column; gap: 8px; padding: 0 14px max(10px, env(safe-area-inset-bottom)); }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 10px 0 0; flex: none; }
-.top h1 { font-size: clamp(24px, 6.8vw, 34px); letter-spacing: 0; white-space: nowrap; }
+.top h1 { font-size: clamp(20px, 6.2vw, 34px); letter-spacing: 0; white-space: nowrap; }
 .top .lede { grid-column: 1 / -1; margin: 0; color: var(--fog); font-size: 15px; line-height: 1.35; }
 .round { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255,138,115,.45); background: var(--panel); color: var(--coral2); font: 600 21px/1 var(--title); }
 .round:hover { border-color: var(--fog); }
@@ -306,7 +306,7 @@ dialog small { display: block; color: var(--dim); font-size: 14px; margin-bottom
 /* short phones (iPhone SE and the like): tighten everything so the scene keeps its share */
 @media (max-height: 620px) {
   .top { padding-top: 6px; }
-  .top h1 { font-size: 25px; }
+  .top h1 { font-size: min(25px, 6.2vw); }
   .top .lede { font-size: 13.5px; }
   .app { gap: 6px; }
   .track li { font-size: 11px; }
@@ -374,7 +374,7 @@ dialog small { display: block; color: var(--dim); font-size: 14px; margin-bottom
     gap: 0; padding: 0; background: #0b1216; box-shadow: none; }
   .stage { grid-column: 1; grid-row: 1 / span 3; aspect-ratio: auto; height: 100%; max-height: none; min-height: 0; border-radius: 0; }
   .top { grid-column: 2; grid-row: 1; padding: 32px 32px 0; }
-  .top h1 { font-size: clamp(26px, 2.2vw, 34px); }
+  .top h1 { font-size: clamp(24px, 1.9vw, 32px); }
   .meter { grid-column: 2; grid-row: 2; padding: 22px 32px 0; }
   .play, .app.over .play { grid-column: 2; grid-row: 3; max-height: none; overflow-y: auto; padding: 18px 32px 28px; }
   .where { left: 28px; bottom: 24px; font-size: 40px; }
@@ -385,3 +385,6 @@ dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 .shareto { display: flex; flex-wrap: wrap; gap: 8px; }
 .shareto[hidden] { display: none; }
 .shareto .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; flex: 1 1 0; }
+/* header buttons: sound and how to play */
+.tools { display: flex; gap: 8px; align-items: center; }
+.round svg { display: block; margin: auto; }

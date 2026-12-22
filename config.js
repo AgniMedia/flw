@@ -13,7 +13,7 @@ window.BY_CONFIG = {
   TAGLINE: "Guess the word before Glubbo eats you.",
   DESCRIPTION: "A daily guessing game with Glubbo on your tail. Five clues, one word that links them.",
   LAUNCH_DATE: "2026-12-23",        // local date of puzzle #1 (YYYY-MM-DD); before it, a countdown shows
-  STEP_SECONDS: 30,                 // how long before it takes a step on its own
+  STEP_SECONDS: 25,                 // how long before it takes a step on its own
   STORAGE_KEY: "flw:v1",            // bump the version if the saved format ever changes
 
   // Analytics stays off (no script loaded, nothing sent) until provider is set.
