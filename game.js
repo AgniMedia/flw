@@ -198,6 +198,7 @@
   }
   // Phones get their own share menu; desktops, and anything without one, copy to the clipboard.
   const nativeShare = () => !!navigator.share && matchMedia("(pointer:coarse)").matches;
+  const shareLabel = () => (nativeShare() ? "Share" : "Copy result");
 
   function renderEnd() {
     const won = G.result === 1, fed = eaten();
@@ -206,8 +207,17 @@
     $("endAns").innerHTML = `The word was <b>${esc(P.answers[0])}</b>.` + (won ? ` You said it in ${BY.fmtTime(G.t1 - G.t0)}.` : "");
     $("whys").innerHTML = P.clues.map((c, i) => `<li><b>${esc(c)}</b><span>${esc(P.why[i] || "")}</span></li>`).join("");
     $("endFed").textContent = fed.length ? `You fed Glubbo: ${fed.join(", ")}.` : "Glubbo ate nothing today.";
-    $("share").textContent = shareText();
-    $("shareBtn").textContent = "Share";
+    const t = shareText();
+    $("share").textContent = t;
+    $("shareBtn").textContent = shareLabel();
+    // Desktops have no share menu, so offer the usual places directly. Phones use their own menu.
+    $("shareTo").hidden = nativeShare();
+    if (!nativeShare()) {
+      const e = encodeURIComponent;
+      $("toWa").href = "https://wa.me/?text=" + e(t);
+      $("toX").href = "https://twitter.com/intent/tweet?text=" + e(t);
+      $("toMail").href = "mailto:?subject=" + e(`${C.SHARE_NAME} #${n}`) + "&body=" + e(t);
+    }
     const wasHidden = $("end").hidden;
     $("end").hidden = false;
     nextLine();
@@ -326,7 +336,7 @@
     BY.track("share_click", { method: "copy", won });
     b.textContent = ok ? "Copied!" : "Copy the text below";
     if (!ok) $("share").hidden = false;
-    setTimeout(() => (b.textContent = "Share"), 1800);
+    setTimeout(() => (b.textContent = shareLabel()), 1800);
   }
 
   const helpSeen = () => !!store.prefs.seenHelp || Object.values(store.data.games).some(g => g.t0);
@@ -415,6 +425,8 @@
     }
     $("calm").addEventListener("change", setCalm);
     $("shareBtn").addEventListener("click", share);
+    for (const [id, method] of [["toWa", "whatsapp"], ["toX", "x"], ["toMail", "email"]])
+      $(id).addEventListener("click", () => BY.track("share_click", { method, won: G.result === 1 }));
     $("next").addEventListener("click", e => { if (e.target.id === "tonight") openDay(BY.todayNumber()); });
     $("soonNext").addEventListener("click", e => {
       if (e.target.id !== "first") return;
