@@ -14,6 +14,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  let gate = false;   // true while the first-visit How to play box holds the clock
   let n = 0, P = null, G = null, busy = false, pending = false, synced = false, newDay = false, shownClues = 0, labelTimer = 0, nextText = "";
 
   const coarse = matchMedia("(pointer:coarse)");
@@ -29,6 +30,8 @@
   function openDay(num) {
     n = num; P = BY.puzzle(n); G = store.game(n); newDay = false; shownClues = 0;
     say("");
+    // First visit with a puzzle to play: show How to play, and start the clock only when it closes.
+    if (!helpSeen() && live() && !G.t0) { gate = true; $("helpClose").textContent = "Start"; openHelp(); }
     begin();
     render({ instant: true });
     if (live()) catchUp();
@@ -37,7 +40,7 @@
 
   // The clock starts at first sight: not while the page loads in a hidden tab.
   function begin() {
-    if (G.t0 || document.hidden) return false;
+    if (G.t0 || document.hidden || gate) return false;
     G.t0 = BY.now(); G.nextAt = G.t0 + BY.stepMs; G.calm = calm();
     store.save();
     BY.track("started", { n });
@@ -326,6 +329,17 @@
     setTimeout(() => (b.textContent = "Share"), 1800);
   }
 
+  const helpSeen = () => !!store.prefs.seenHelp || Object.values(store.data.games).some(g => g.t0);
+  function helpClosed() {
+    if (!gate) return;
+    gate = false;
+    $("helpClose").textContent = "Back to it";
+    store.prefs.seenHelp = true;
+    store.save();
+    if (G && live() && begin()) render();
+    focusInput();
+  }
+
   function openHelp() {
     $("calm").checked = calm();
     openDlg($("help"));
@@ -361,7 +375,7 @@
   }
   function closeDlg(d) {
     if (typeof d.close === "function") d.close();
-    else { d.removeAttribute("open"); focusInput(); }
+    else { d.removeAttribute("open"); if (d.id === "help") helpClosed(); focusInput(); }
   }
 
   // Size the page to the visible area, which shrinks on phones when the keyboard opens.
@@ -390,6 +404,7 @@
     $("reveal").addEventListener("click", onReveal);
     $("helpBtn").addEventListener("click", openHelp);
     $("helpClose").addEventListener("click", () => closeDlg($("help")));
+    $("help").addEventListener("close", helpClosed);   // the button, Esc, or a tap outside
     $("helpStats").addEventListener("click", openStats);
     $("statsBtn").addEventListener("click", openStats);
     $("statsClose").addEventListener("click", () => closeDlg($("statsDlg")));
