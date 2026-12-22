@@ -400,3 +400,7 @@ dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 @keyframes look2 { 0%, 6% { transform: none; } 16% { transform: translate(-7px, 0); } 26% { transform: translate(-7px, -4px); } 33% { transform: translate(-6px, 3px); } 40% { transform: translate(-6px, 2px); } 44%, 48% { transform: none; } 58% { transform: translate(7px, 0); } 66% { transform: translate(7px, -4px); } 74% { transform: translate(6px, 3px); } 80% { transform: translate(6px, 2px); } 86%, 100% { transform: none; } }
 /* up close he stops searching and stares at you */
 .world.live.s3 .hd, .world.live.s3 .face, .world.live.s3 .ears, .world.live.s3 .look { animation: none; }
+/* end screen: the last-words line sits under the answer; the streak under the countdown */
+.end .fed { margin: -2px 0 0; font-size: 15px; color: var(--fog); }
+.streak { margin: 0; color: var(--ink); font-size: 15px; font-weight: 700; }
+.streak:empty { display: none; }

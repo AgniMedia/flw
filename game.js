@@ -22,6 +22,7 @@
   const live = () => !!G && G.result === 0;
   const pos = () => (G.result === 1 ? G.winStage : Math.min(G.steps.length, 4));
   const eaten = () => G.steps.filter(s => s.k === "guess").map(s => s.w);
+  const played = () => G.t1 - G.t0 - (G.pause || 0);   // time on the puzzle, not counting time away
   const lastStepAt = () => (G.steps.length ? G.steps[G.steps.length - 1].at : G.t0);
   const say = (t, warn) => { const m = $("msg"); m.textContent = t; m.classList.toggle("warn", !!warn); if ($("hint")) $("hint").classList.toggle("off", !!t); };
 
@@ -32,6 +33,7 @@
     try { p = await BY.loadPuzzle(num); }
     catch (e) { say("Glubbo couldn't fetch tonight's puzzle. Check your connection and refresh the page.", true); return; }
     n = num; P = p; G = store.game(n); newDay = false; shownClues = 0;
+    resumeClock(true);   // back after closing the page mid-puzzle
     say("");
     // First visit with a puzzle to play: show How to play, and start the clock only when it closes.
     if (!helpSeen() && live() && !G.t0) { gate = true; $("helpClose").textContent = "Start"; openHelp(); }
@@ -48,6 +50,18 @@
     store.save();
     BY.track("started", { n });
     return true;
+  }
+
+  // Away from the game (another app, another tab, or closed): the clock waits for you.
+  function pauseClock() {
+    if (!G || !live() || calm() || !G.t0 || G.pausedAt) return;
+    G.pausedAt = BY.now(); store.save();
+  }
+  function resumeClock(quiet) {
+    if (!G || !G.pausedAt) return;
+    if (live() && !calm()) { const away = Math.max(0, BY.now() - G.pausedAt); G.nextAt += away; G.pause = (G.pause || 0) + away; }
+    G.pausedAt = 0; store.save();
+    if (!quiet && live() && !busy) render();
   }
 
   // Steps the clock owes: one normally, several if the tab was closed or asleep.
@@ -80,7 +94,7 @@
     G.result = result; G.t1 = BY.now();
     if (result === 1) {
       G.winStage = Math.min(G.steps.length, 4);
-      BY.track("won", { stage: G.winStage, seconds: Math.round((G.t1 - G.t0) / 1000), calm: !!G.calm });
+      BY.track("won", { stage: G.winStage, seconds: Math.round(played() / 1000), calm: !!G.calm });
     } else {
       BY.track("lost", { calm: !!G.calm });
     }
@@ -200,7 +214,7 @@
     const icon = st => (st && st.k === "guess" ? "😋" : st && st.k === "reveal" ? "👀" : "⏰");
     const row = [0, 1, 2, 3, 4].map(i => (!won ? icon(G.steps[i]) : i < G.winStage ? icon(G.steps[i]) : i === G.winStage ? "✨" : "⬜")).join("");
     let line;
-    if (won) line = `Banished Glubbo on clue ${G.winStage + 1} · ${BY.fmtTime(G.t1 - G.t0)}`;
+    if (won) line = `Banished Glubbo on clue ${G.winStage + 1} · ${BY.fmtTime(played())}`;
     else line = "🐙 Glubbo ate me " + (fedN ? `(fed him ${fedN} word${fedN === 1 ? "" : "s"})` : "(didn't say a word)");
     if (G.calm) line += " (calm)";
     return `${C.SHARE_NAME} #${n}\n${row}\n${line}\n${C.DOMAIN}`;
@@ -214,9 +228,15 @@
     const won = G.result === 1, fed = eaten();
     $("endTitle").textContent = won ? "Banished Glubbo! He'll be back tomorrow." : "Those really were your famous last words.";
     $("endTitle").className = won ? "won" : "lost";
-    $("endAns").innerHTML = `The word was <b>${esc(P.answers[0])}</b>.` + (won ? ` You said it in ${BY.fmtTime(G.t1 - G.t0)}.` : "");
+    $("endAns").innerHTML = `The word was <b>${esc(P.answers[0])}</b>.` + (won ? ` You said it in ${BY.fmtTime(played())}.` : "");
     $("whys").innerHTML = P.clues.map((c, i) => `<li><b>${esc(c)}</b><span>${esc(P.why[i] || "")}</span></li>`).join("");
-    $("endFed").textContent = fed.length ? `You fed Glubbo: ${fed.join(", ")}.` : "Glubbo ate nothing today.";
+    $("endFed").textContent = won
+      ? (fed.length ? `Nearly your last words: ${fed.join(", ")}.` : "No last words tonight. Glubbo went hungry.")
+      : (fed.length ? `Your last words were ${fed.join(", ")}.` : "Your last words: silence. Glubbo didn't mind.");
+    const st = store.stats(BY.todayNumber());
+    $("streak").textContent = won
+      ? (st.current > 1 ? `🔥 ${st.current} nights in a row` : "🔥 Night 1 of your streak. Come back tomorrow for 2.")
+      : (st.longest > 1 ? `Streak over. Your best: ${st.longest} nights in a row.` : "");
     const t = shareText();
     $("share").textContent = t;
     $("shareBtn").textContent = shareLabel();
@@ -455,14 +475,15 @@
       waiting = false; $("soon").hidden = true; $("ccrow").hidden = $("clues").hidden = false;
       openDay(BY.todayNumber());
     });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pauseClock(); else { resumeClock(); tick(); } });
+    addEventListener("pagehide", pauseClock);
     addEventListener("storage", e => {
       if (e.key !== C.STORAGE_KEY) return;
       if (waiting || !G) { store.load(); return; }
       if (busy) { synced = true; return; }
       resync();
     });
-    addEventListener("pageshow", tick);
+    addEventListener("pageshow", () => { if (!document.hidden) { resumeClock(); tick(); } });
   }
 
   function start(hot) {
