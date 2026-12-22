@@ -343,7 +343,8 @@
   function openHelp() {
     $("calm").checked = calm();
     openDlg($("help"));
-    $("helpClose").focus();
+    $("helpClose").focus({ preventScroll: true });
+    $("help").scrollTop = 0;   // start at the title, even on short phones
     BY.track("help_open");
   }
 
