@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/s/",
+      "destination": "/s",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/s",

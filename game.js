@@ -477,7 +477,7 @@
     $("soundBtn").addEventListener("click", () => { snd.set(!snd.on()); soundIcon(); });
     for (const [id, method] of [["toWa", "whatsapp"], ["toX", "x"], ["toMail", "email"]])
       $(id).addEventListener("click", () => BY.track("share_click", { method, won: G.result === 1 }));
-    $("next").addEventListener("click", e => { if (e.target.id === "tonight") openDay(BY.todayNumber()); });
+    $("next").addEventListener("click", e => { if (e.target.id === "tonight") { src = "direct"; openDay(BY.todayNumber()); } });
     $("soonNext").addEventListener("click", e => {
       if (e.target.id !== "first") return;
       waiting = false; $("soon").hidden = true; $("ccrow").hidden = $("clues").hidden = false;
