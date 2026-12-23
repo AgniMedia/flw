@@ -14,7 +14,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  let src = "direct";   // "share" when they arrived on a shared result's link (/s)
+  let src = "direct";   // "share" when they arrived on a shared result's link (/play, or /s from launch night)
   let gate = false, lastTick = 0;   // true while the first-visit How to play box holds the clock
   let n = 0, P = null, G = null, busy = false, pending = false, synced = false, newDay = false, shownClues = 0, labelTimer = 0, nextText = "";
 
@@ -212,9 +212,7 @@
     else if (!over) $("end").hidden = true;
   }
 
-  // Never the clues, the answer or the eaten words: those would spoil today's puzzle.
-  // One emoji per step, saying what moved Glubbo: 😋 a wrong word he ate, ⏰ the clock ran out, 👀 a peek (Reveal),
-  // then ✨ where you banished him and ⬜ for steps he never took. A loss is five steps, the last one what finished you.
+  // Never the clues or the answer: those would spoil today's puzzle.
   // Where Glubbo was when you banished him, by the clue you got it on
   const SHARE_WHERE = ["on the horizon", "in the water", "on the sand", "under the lamp", "right behind me"];
 
