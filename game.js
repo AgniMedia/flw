@@ -215,14 +215,26 @@
   // Never the clues, the answer or the eaten words: those would spoil today's puzzle.
   // One emoji per step, saying what moved Glubbo: 😋 a wrong word he ate, ⏰ the clock ran out, 👀 a peek (Reveal),
   // then ✨ where you banished him and ⬜ for steps he never took. A loss is five steps, the last one what finished you.
+  // Where Glubbo was when you banished him, by the clue you got it on
+  const SHARE_WHERE = ["on the horizon", "in the water", "on the sand", "under the lamp", "right behind me"];
+
+  // The result card. Squares, like other daily puzzles, so it reads as a result at a glance:
+  // 🟥 he ate a wrong word · 🟧 he stepped closer without one (clock, or a revealed clue) · 🟩 banished · ⬛ steps he never took.
+  // Then where he was (a brag or a narrow escape) and your famous last words: never the answer, never a close guess.
   function shareText() {
-    const won = G.result === 1, fedN = eaten().length;
-    const icon = st => (st && st.k === "guess" ? "😋" : st && st.k === "reveal" ? "👀" : "⏰");
-    const row = [0, 1, 2, 3, 4].map(i => (!won ? icon(G.steps[i]) : i < G.winStage ? icon(G.steps[i]) : i === G.winStage ? "✨" : "⬜")).join("");
-    let line;
-    if (won) line = `Banished Glubbo on clue ${G.winStage + 1} · ${BY.fmtTime(played())}`;
-    else line = "🐙 Glubbo ate me " + (fedN ? `(fed him ${fedN} word${fedN === 1 ? "" : "s"})` : "(didn't say a word)");
-    return `${C.SHARE_NAME} #${n}\n${row}\n${line}\n${C.DOMAIN}/s`;
+    const won = G.result === 1, fed = eaten(), last = fed[fed.length - 1];
+    const sq = st => (st && st.k === "guess" ? "🟥" : "🟧");
+    const row = [0, 1, 2, 3, 4].map(i => (!won ? sq(G.steps[i]) : i < G.winStage ? sq(G.steps[i]) : i === G.winStage ? "🟩" : "⬛")).join("");
+    const streak = store.stats(n).current;
+    const lines = [`${C.SHARE_NAME} #${n}` + (streak > 1 ? ` 🔥${streak}` : ""), row];
+    if (won) {
+      lines.push(`Banished Glubbo ${SHARE_WHERE[G.winStage]} · ${BY.fmtTime(played())}`);
+      if (last) lines.push(`My famous last words were nearly "${last}"`);
+    } else {
+      lines.push(`Glubbo ate me. My famous last words: ${last ? `"${last}"` : "…nothing."}`);
+    }
+    lines.push(`${C.DOMAIN}/play`);
+    return lines.join("\n");
   }
 
   // Phones get their own share menu; desktops, and anything without one, copy to the clipboard.
@@ -492,7 +504,7 @@
     store.load();
     if (hot && hot.v === 1) store.adopt(hot);
     try { window.claude?.hot?.snapshot?.(() => store.data); } catch (e) {}
-    if (/^\/s\/?$/.test(location.pathname)) {   // a shared link: note it, then show the plain address
+    if (/^\/(s|play)\/?$/.test(location.pathname)) {   // a shared link (/play, or /s from launch night): note it, then show the plain address
       src = "share";
       BY.track("share_visit", { first: !Object.values(store.data.games).some(g => g.t0) });
       try { history.replaceState(null, "", "/" + location.search); } catch (e) {}

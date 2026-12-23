@@ -4,11 +4,20 @@
       "source": "/s/",
       "destination": "/s",
       "permanent": false
+    },
+    {
+      "source": "/play/",
+      "destination": "/play",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/s",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/play",
       "destination": "/index.html"
     }
   ]
