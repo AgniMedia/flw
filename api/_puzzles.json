@@ -1,6 +1,6 @@
 [
  {
-  "n": 1,
+  "n": 1, "link": "with",
   "type": "easy",
   "answers": [
    "BELL",
@@ -29,7 +29,7 @@
   ]
  },
  {
-  "n": 2,
+  "n": 2, "link": "with",
   "type": "clever",
   "answers": [
    "STAR",
@@ -59,7 +59,7 @@
   ]
  },
  {
-  "n": 3,
+  "n": 3, "link": "have",
   "type": "creepy",
   "answers": [
    "TEETH",
@@ -92,7 +92,7 @@
   ]
  },
  {
-  "n": 4,
+  "n": 4, "link": "with",
   "type": "clever",
   "answers": [
    "KEY",
@@ -121,7 +121,7 @@
   ]
  },
  {
-  "n": 5,
+  "n": 5, "link": "with",
   "type": "easy",
   "answers": [
    "DOLL",
@@ -150,7 +150,7 @@
   ]
  },
  {
-  "n": 6,
+  "n": 6, "link": "have",
   "type": "creepy",
   "answers": [
    "EYE",
@@ -182,7 +182,7 @@
   ]
  },
  {
-  "n": 7,
+  "n": 7, "link": "kind",
   "type": "clever",
   "answers": [
    "BIRD",
@@ -212,7 +212,7 @@
   ]
  },
  {
-  "n": 8,
+  "n": 8, "link": "with",
   "type": "clever",
   "answers": [
    "FORK",
@@ -243,7 +243,7 @@
   ]
  },
  {
-  "n": 9,
+  "n": 9, "link": "kind",
   "type": "easy",
   "answers": [
    "FRUIT",
@@ -273,7 +273,7 @@
   ]
  },
  {
-  "n": 10,
+  "n": 10, "link": "have",
   "type": "creepy",
   "answers": [
    "NEEDLE",
@@ -303,7 +303,7 @@
   ]
  },
  {
-  "n": 11,
+  "n": 11, "link": "with",
   "type": "clever",
   "answers": [
    "JAM",
@@ -333,7 +333,7 @@
   ]
  },
  {
-  "n": 12,
+  "n": 12, "link": "with",
   "type": "clever",
   "answers": [
    "CROWN",
@@ -362,7 +362,7 @@
   ]
  },
  {
-  "n": 13,
+  "n": 13, "link": "have",
   "type": "creepy",
   "answers": [
    "TONGUE",
@@ -393,7 +393,7 @@
   ]
  },
  {
-  "n": 14,
+  "n": 14, "link": "with",
   "type": "easy",
   "answers": [
    "CARD",
@@ -423,7 +423,7 @@
   ]
  },
  {
-  "n": 15,
+  "n": 15, "link": "kind",
   "type": "clever",
   "answers": [
    "SPIDER",
@@ -453,7 +453,7 @@
   ]
  },
  {
-  "n": 16,
+  "n": 16, "link": "kind",
   "type": "easy",
   "answers": [
    "KNOT",
@@ -483,7 +483,7 @@
   ]
  },
  {
-  "n": 17,
+  "n": 17, "link": "have",
   "type": "creepy",
   "answers": [
    "SPINE",
@@ -513,7 +513,7 @@
   ]
  },
  {
-  "n": 18,
+  "n": 18, "link": "do",
   "type": "clever",
   "answers": [
    "RISE",
@@ -546,7 +546,7 @@
   ]
  },
  {
-  "n": 19,
+  "n": 19, "link": "with",
   "type": "clever",
   "answers": [
    "FACE",
@@ -576,7 +576,7 @@
   ]
  },
  {
-  "n": 20,
+  "n": 20, "link": "have",
   "type": "creepy",
   "answers": [
    "CLAW",
@@ -606,7 +606,7 @@
   ]
  },
  {
-  "n": 21,
+  "n": 21, "link": "with",
   "type": "easy",
   "answers": [
    "BOARD",
@@ -636,7 +636,7 @@
   ]
  },
  {
-  "n": 22,
+  "n": 22, "link": "with",
   "type": "clever",
   "answers": [
    "BANK",
@@ -666,7 +666,7 @@
   ]
  },
  {
-  "n": 23,
+  "n": 23, "link": "have",
   "type": "easy",
   "answers": [
    "SHELL",
@@ -695,7 +695,7 @@
   ]
  },
  {
-  "n": 24,
+  "n": 24, "link": "have",
   "type": "creepy",
   "answers": [
    "HEART",
@@ -724,7 +724,7 @@
   ]
  },
  {
-  "n": 25,
+  "n": 25, "link": "have",
   "type": "clever",
   "answers": [
    "ROOT",
@@ -753,7 +753,7 @@
   ]
  },
  {
-  "n": 26,
+  "n": 26, "link": "with",
   "type": "easy",
   "answers": [
    "PAN",
@@ -783,7 +783,7 @@
   ]
  },
  {
-  "n": 27,
+  "n": 27, "link": "kind",
   "type": "clever",
   "answers": [
    "MOON",
@@ -817,7 +817,7 @@
   ]
  },
  {
-  "n": 28,
+  "n": 28, "link": "kind",
   "type": "easy",
   "answers": [
    "DANCE",
@@ -847,7 +847,7 @@
   ]
  },
  {
-  "n": 29,
+  "n": 29, "link": "with",
   "type": "clever",
   "answers": [
    "CRAWL",
@@ -878,7 +878,7 @@
   ]
  },
  {
-  "n": 30,
+  "n": 30, "link": "have",
   "type": "clever",
   "answers": [
    "TAIL",

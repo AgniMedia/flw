@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript with no build step, plus one small Vercel functio
 
 ## Admin notes
 
-- **Adding puzzles.** Edit `api/_puzzles.json` on GitHub: copy the last puzzle, paste it at the end, change `n` to the next number and fill in `answers`, five `clues`, `close` (free near-misses) and five `why` lines. Commit; Vercel deploys in a minute. Puzzle number = days since 23 December 2026 + 1. With 30 puzzles the game starts again from #1 on 22 January 2027, so add more before then.
+- **Adding puzzles.** Edit `api/_puzzles.json` on GitHub: copy the last puzzle, paste it at the end, change `n` to the next number and fill in `link` (`with` = goes with every clue, `have` = they all have it, `do` = they all do it, `kind` = all a kind of thing), `answers`, five `clues`, `close` (free near-misses) and five `why` lines. Commit; Vercel deploys in a minute. Puzzle number = days since 23 December 2026 + 1. With 30 puzzles the game starts again from #1 on 22 January 2027, so add more before then.
 - **Clock length.** `STEP_SECONDS` in `config.js` (now 25).
 - **Shared links** end in `/play` (launch-night cards used `/s`, which still works), so visits from shared results can be counted; the page then shows the plain address.
 - **Analytics.** Set `provider: "umami"` and `umamiWebsiteId` in `config.js`. Events: `started` (`n`, `src` = `share` or `direct`, `age` = nights since the first ever game, 0 = first game), `won` (`n`, `first`, `stage`), `lost` (`n`, `first`), `share_visit`, `share_click` (`method`), `reveal`, `help_open`. Umami counts each property as an event, so add them sparingly.

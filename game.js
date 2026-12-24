@@ -11,6 +11,13 @@
     "Glubbo leans in under the lamp, huge now, eyes narrowed, drooling.",
     "Glubbo is gone. His open mouth closes in around the edges of the view."
   ];
+  // What kind of link tonight's word is, told up front so nobody has to guess the pattern as well as the word
+  const LINK = {
+    with: "a word that goes with every clue",
+    have: "something they all have",
+    do: "something they all do",
+    kind: "what kind of thing they all are"
+  };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -21,6 +28,7 @@
   const coarse = matchMedia("(pointer:coarse)");
   const live = () => !!G && G.result === 0;
   const pos = () => (G.result === 1 ? G.winStage : Math.min(G.steps.length, 4));
+  const cluesShown = () => (live() ? Math.min(G.steps.length + C.START_CLUES, 5) : 5);
   const eaten = () => G.steps.filter(s => s.k === "guess").map(s => s.w);
   const played = () => G.t1 - G.t0 - (G.pause || 0);   // time on the puzzle, not counting time away
   const say = (t, warn) => { const m = $("msg"); m.textContent = t; m.classList.toggle("warn", !!warn); if ($("hint")) $("hint").classList.toggle("off", !!t); };
@@ -171,9 +179,12 @@
 
   function render(o = {}) {
     const p = pos(), over = !live(), phase = G.result === 1 ? "won" : G.result === -1 ? "lost" : "live";
-    const shown = over ? 5 : Math.min(G.steps.length, 4) + 1;
+    const shown = cluesShown();
 
-    $("cc").textContent = over ? "All five clues" : `Clue ${shown} of 5`;
+    $("cc").textContent = over ? "All five clues" : (shown === 5 ? "All five clues" : `${shown} of 5 clues`);
+    $("reveal").hidden = shown === 5;   // nothing left to reveal, so don't let it cost a step
+    $("link").hidden = over || !LINK[P.link];
+    $("link").innerHTML = LINK[P.link] ? `Tonight's link: <b>${LINK[P.link]}</b>` : "";
     $("ccrow").hidden = over;
     $("clues").hidden = over;
     $("play").classList.toggle("over", over);
@@ -194,7 +205,7 @@
 
     $("form").hidden = over;
     $("hint").hidden = over;
-    $("hint").textContent = `Every ${Math.round(BY.stepMs / 1000)} seconds, or with every wrong word he hears, Glubbo takes a step and you see the next clue. Close guesses are only whispers, so they're free.`;
+    $("hint").textContent = `Every ${Math.round(BY.stepMs / 1000)} seconds, or with every wrong word he hears, Glubbo takes a step${shown < 5 ? " and you see the next clue" : " closer"}. Close guesses are only whispers, so they're free.`;
     $("tbar").hidden = over;
 
     S.show(p, phase, { instant: o.instant });
@@ -304,7 +315,7 @@
   let waiting = false;
   function waitForLaunch() {
     waiting = true;
-    ["ccrow", "clues", "form", "hint", "fed", "tbar", "end"].forEach(id => ($(id).hidden = true));
+    ["ccrow", "link", "clues", "form", "hint", "fed", "tbar", "end"].forEach(id => ($(id).hidden = true));
     $("soon").hidden = false;
     const [y, m, d] = C.LAUNCH_DATE.split("-").map(Number);
     $("launchDay").textContent = new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
@@ -363,7 +374,7 @@
   }
 
   function onReveal() {
-    if (!live() || busy) return;
+    if (!live() || busy || cluesShown() === 5) return;
     BY.track("reveal");
     wrong(null, "reveal");
   }

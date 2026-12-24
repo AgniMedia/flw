@@ -23,6 +23,6 @@ module.exports = (req, res) => {
   if (n < 1) return send(200, { prelaunch: true }, "public, max-age=300");
   const p = PUZZLES[(n - 1) % PUZZLES.length];
   // browsers keep it 10 minutes; Vercel's edge keeps it a day (a new deploy clears it)
-  send(200, { n, puzzle: { n, answers: p.answers, clues: p.clues, close: p.close, why: p.why } },
+  send(200, { n, puzzle: { n, answers: p.answers, clues: p.clues, close: p.close, why: p.why, link: p.link } },
     "public, max-age=600, s-maxage=86400");
 };

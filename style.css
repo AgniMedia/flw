@@ -234,6 +234,8 @@ body { overflow: hidden; }
 .ccrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cc { margin: 0; color: var(--dim); font-size: 15px; }
 .btn.small { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.link { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.35; }
+.link b { color: var(--ink, #fff); }
 .clues { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .clue { padding: 6px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-family: var(--title); font-size: clamp(19px, 5.4vw, 24px); letter-spacing: .02em; line-height: 1.2; }
 .clue.new { animation: surface .6s ease-out; }
