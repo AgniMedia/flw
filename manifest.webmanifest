@@ -1,7 +1,7 @@
 {
   "name": "Famous Last Words",
   "short_name": "Last Words",
-  "description": "A daily guessing game with Glubbo on your tail. Five clues, one word that links them.",
+  "description": "A daily word game. Five clues, one word that links them. Every wrong word, he hears.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

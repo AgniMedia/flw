@@ -22,7 +22,7 @@ Plain HTML, CSS and JavaScript with no build step, plus one small Vercel functio
 | `world-fed.js` | Placeholder for "What the world fed it" (later) |
 | `build-puzzles.mjs` | Checks `api/_puzzles.json` for mistakes: `node build-puzzles.mjs` |
 | `vercel.json` | Makes shared links (`famouslastwords.io/play`, and `/s` from launch night) open the game |
-| `og.png`, `og-plain.png` | Link-preview images (snowy, and plain for after 6 January) |
+| `og-v2.png` | Link-preview image (`og.png` and `og-plain.png` are the old ones) |
 | `icon*.png`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `manifest.webmanifest` | Icons and add-to-home-screen |
 
 ## Admin notes
@@ -30,8 +30,8 @@ Plain HTML, CSS and JavaScript with no build step, plus one small Vercel functio
 - **Adding puzzles.** Edit `api/_puzzles.json` on GitHub: copy the last puzzle, paste it at the end, change `n` to the next number and fill in `answers`, five `clues`, `close` (free near-misses) and five `why` lines. Commit; Vercel deploys in a minute. Puzzle number = days since 23 December 2026 + 1. With 30 puzzles the game starts again from #1 on 22 January 2027, so add more before then.
 - **Clock length.** `STEP_SECONDS` in `config.js` (now 25).
 - **Shared links** end in `/play` (launch-night cards used `/s`, which still works), so visits from shared results can be counted; the page then shows the plain address.
-- **Analytics.** Set `provider: "umami"` and `umamiWebsiteId` in `config.js`. Events: `started` (with `first` = first ever game, `age` = nights since it, `gap` = nights since the last game, `src` = `share` or `direct`), `won`, `lost`, `share_visit`, `share_click`, `reveal`, `clock_step`, `close_guess`, `help_open`. Every event also carries `zone`, the time-zone region.
-- **Link image after the winter (7 January).** Delete `og.png` and rename `og-plain.png` to `og.png`. Links already shared may keep the snowy picture for a while.
+- **Analytics.** Set `provider: "umami"` and `umamiWebsiteId` in `config.js`. Events: `started` (`n`, `src` = `share` or `direct`, `age` = nights since the first ever game, 0 = first game), `won` (`n`, `first`, `stage`), `lost` (`n`, `first`), `share_visit`, `share_click` (`method`), `reveal`, `help_open`. Umami counts each property as an event, so add them sparingly.
+- **Link image.** `og-v2.png` works all year, so no change is needed on 7 January. For a new image use a new filename, so apps do not show their saved copy.
 - **Saved data.** One record per puzzle number under the `flw:v1` localStorage key. If the format ever changes, bump the key's version.
 
 ## Testing locally

@@ -1,8 +1,8 @@
 /*
   Analytics hooks. Off until BY_CONFIG.ANALYTICS.provider is set: no script loads and nothing is sent.
-  Events (brief section 11):
-    started, won {stage, seconds}, lost, reveal, clock_step, close_guess,
-    share_click {method: "native" | "copy", won}, help_open. Every event also carries zone (time-zone region).
+  Umami counts every event AND every property towards the monthly limit, so keep both few.
+  Events: started {n, src, age}, won {n, first, stage}, lost {n, first}, reveal,
+    share_click {method}, share_visit, help_open.
     Country: Umami and Vercel both record it for every visit from their own lookup, and events
     can be filtered by it, so the game never looks up players' locations itself.
 */
@@ -31,14 +31,8 @@
   }
   function flush() { while (queue.length) send(...queue.shift()); }
 
-  // Country comes from the analytics service's own lookup of each visit; nothing extra is sent for it.
-  // zone adds the player's time-zone region ("America", "Europe"...) from the browser, with no network call.
-  let zone = "";
-  try { zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").split("/")[0]; } catch (e) { /* older browsers */ }
-
   function track(name, data) {
     if (!A.provider) return;
-    data = Object.assign({ zone }, data);
     if (!send(name, data)) queue.push([name, data]);
   }
 

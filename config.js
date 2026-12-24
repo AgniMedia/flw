@@ -11,7 +11,7 @@ window.BY_CONFIG = {
                                     // (playfamouslastwords.com redirects here in Vercel; see README)
   CREATURE: "Glubbo",               // the mascot's name
   TAGLINE: "Guess the word before Glubbo eats you.",
-  DESCRIPTION: "A daily guessing game with Glubbo on your tail. Five clues, one word that links them.",
+  DESCRIPTION: "A daily word game. Five clues, one word that links them. Every wrong word, he hears.",
   LAUNCH_DATE: "2026-12-23",        // local date of puzzle #1 (YYYY-MM-DD); before it, a countdown shows
   STEP_SECONDS: 25,                 // how long before it takes a step on its own
   STORAGE_KEY: "flw:v1",            // bump the version if the saved format ever changes

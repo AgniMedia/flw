@@ -54,7 +54,7 @@
     if (G.t0 || document.hidden || gate) return false;
     G.t0 = BY.now(); G.nextAt = G.t0 + BY.stepMs;
     store.save();
-    BY.track("started", Object.assign({ n, src }, visit()));
+    BY.track("started", { n, src, age: visit().age });   // age 0 = first ever game, 1 = next night
     return true;
   }
 
@@ -79,7 +79,6 @@
     while (next <= now && G.steps.length < 5) { G.steps.push({ k: "clock", at: next }); due++; next += BY.stepMs; }
     if (!due) return;
     G.nextAt = Math.max(next, now + 1000);
-    BY.track("clock_step", { n, count: due });
     if (G.steps.length >= 5) end(-1);
     else if (due > 1) say(`Glubbo moved ${due} times while you were away.`, true);
     else say(pos() === 4 ? "Glubbo moved while you were thinking. He's behind you." : "Glubbo moved while you were thinking. He's searching.", true);
@@ -102,7 +101,7 @@
     snd.ambientStop();
     if (result === 1) {
       G.winStage = Math.min(G.steps.length, 4);
-      BY.track("won", { n, first: visit().first, stage: G.winStage, seconds: Math.round(played() / 1000) });
+      BY.track("won", { n, first: visit().first, stage: G.winStage });
     } else {
       BY.track("lost", { n, first: visit().first });
     }
@@ -358,7 +357,6 @@
     if (BY.matches(v, P.close)) {
       G.close.push(v); store.save(); snd.close();
       say(`${v} is close. You only whispered it, so Glubbo didn't hear. Not quite the word, though.`);
-      BY.track("close_guess", { n });
       return focusInput();
     }
     wrong(v, "guess");
@@ -366,7 +364,7 @@
 
   function onReveal() {
     if (!live() || busy) return;
-    BY.track("reveal", { n });
+    BY.track("reveal");
     wrong(null, "reveal");
   }
 
@@ -382,13 +380,13 @@
 
   // One text value with the link on its last line: some apps drop the text if a separate url is passed.
   async function share() {
-    const t = shareText(), b = $("shareBtn"), won = G.result === 1;
+    const t = shareText(), b = $("shareBtn");
     if (nativeShare()) {
-      try { await navigator.share({ text: t }); BY.track("share_click", { method: "native", won }); return; }
-      catch (e) { if (e && e.name === "AbortError") { BY.track("share_click", { method: "native", won }); return; } }   // they closed the menu
+      try { await navigator.share({ text: t }); BY.track("share_click", { method: "native" }); return; }
+      catch (e) { if (e && e.name === "AbortError") { BY.track("share_click", { method: "native" }); return; } }   // they closed the menu
     }
     const ok = await copyText(t);
-    BY.track("share_click", { method: "copy", won });
+    BY.track("share_click", { method: "copy" });
     b.textContent = ok ? "Copied!" : "Copy the text below";
     if (!ok) $("share").hidden = false;
     setTimeout(() => (b.textContent = shareLabel()), 1800);
@@ -480,7 +478,7 @@
     $("shareBtn").addEventListener("click", share);
     $("soundBtn").addEventListener("click", () => { snd.set(!snd.on()); soundIcon(); });
     for (const [id, method] of [["toWa", "whatsapp"], ["toX", "x"], ["toMail", "email"]])
-      $(id).addEventListener("click", () => BY.track("share_click", { method, won: G.result === 1 }));
+      $(id).addEventListener("click", () => BY.track("share_click", { method }));
     $("next").addEventListener("click", e => { if (e.target.id === "tonight") { src = "direct"; openDay(BY.todayNumber()); } });
     $("soonNext").addEventListener("click", e => {
       if (e.target.id !== "first") return;
@@ -504,7 +502,7 @@
     try { window.claude?.hot?.snapshot?.(() => store.data); } catch (e) {}
     if (/^\/(s|play)\/?$/.test(location.pathname)) {   // a shared link (/play, or /s from launch night): note it, then show the plain address
       src = "share";
-      BY.track("share_visit", { first: !Object.values(store.data.games).some(g => g.t0) });
+      BY.track("share_visit");
       try { history.replaceState(null, "", "/" + location.search); } catch (e) {}
     }
     document.title = C.SITE_NAME;
