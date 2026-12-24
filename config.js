@@ -20,8 +20,8 @@ window.BY_CONFIG = {
   // provider: "umami" needs umamiWebsiteId (and umamiSrc if self-hosted).
   // provider: "vercel" loads /_vercel/insights/script.js, which works once Web Analytics is on in Vercel.
   ANALYTICS: {
-    provider: "",
-    umamiWebsiteId: "",
+    provider: "umami",
+    umamiWebsiteId: "eafebfca-9bcb-46e7-8d55-157f93657c92",
     umamiSrc: "https://cloud.umami.is/script.js"
   },
 
