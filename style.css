@@ -380,7 +380,6 @@ dialog small { display: block; color: var(--dim); font-size: 14px; margin-bottom
   .where { left: 28px; bottom: 24px; font-size: 40px; }
 }
 /* How to play: the note under the example */
-dialog small.exnote { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
 /* Desktop share buttons under Copy result */
 .shareto { display: flex; flex-wrap: wrap; gap: 8px; }
 .shareto[hidden] { display: none; }

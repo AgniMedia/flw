@@ -205,7 +205,6 @@
 
     $("form").hidden = over;
     $("hint").hidden = over;
-    $("hint").textContent = `Every ${Math.round(BY.stepMs / 1000)} seconds, or with every wrong word he hears, Glubbo takes a step${shown < 5 ? " and you see the next clue" : " closer"}. Close guesses are only whispers, so they're free.`;
     $("tbar").hidden = over;
 
     S.show(p, phase, { instant: o.instant });

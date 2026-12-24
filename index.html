@@ -88,7 +88,7 @@
     <button class="btn" type="submit" id="guessBtn">Guess</button>
   </form>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  <p class="hint" id="hint">Every 25 seconds, or with every wrong word he hears, Glubbo takes a step and you see the next clue. Close guesses are only whispers, so they're free.</p>
+  <p class="hint" id="hint">Close guesses are free.</p>
   <p class="fed" id="fed" hidden></p>
   <p class="vh" id="sr" aria-live="polite"></p>
 </main>
@@ -97,15 +97,12 @@
 <dialog id="help" aria-labelledby="helpT"><div class="dlg">
   <h2 id="helpT">How to play</h2>
   <ol>
-    <li>Two clues to start, then three more. Find the one word that links all five.
-      <div class="ex" aria-label="Example: fire, police and train all link to station"><span>FIRE</span><span>POLICE</span><span>TRAIN</span><span aria-hidden="true">→</span><b>STATION</b></div>
-      <small class="exnote">The link can be a phrase (fire station), something they all have (a clock has hands), or a kind of thing (Mars is a planet). You're told which.</small></li>
-    <li>Type one word. Glubbo hunts by sound: he hears every wrong word, eats it and steps closer.</li>
-    <li>A close guess is only a whisper. He can't hear it, so it's free.</li>
-    <li>Take too long and he finds you anyway: every <span id="helpSecs">25</span> seconds he comes a step closer. Each step shows the next clue.</li>
-    <li>Five steps and he's behind you. The right word is the one he can't stand: say it and he's banished.</li>
+    <li>Find the one word that links the clues.
+      <div class="ex" aria-label="Example: fire, police and train all link to station"><span>FIRE</span><span>POLICE</span><span>TRAIN</span><span aria-hidden="true">→</span><b>STATION</b></div></li>
+    <li>Every wrong guess, and every <span id="helpSecs">25</span> seconds, brings him a step closer and shows another clue.</li>
+    <li>Five steps and he gets you.</li>
   </ol>
-  <small>A new one every night at midnight, the same for everyone.</small>
+  <small>A new puzzle every night.</small>
   <div class="row">
     <button class="btn" type="button" id="helpClose">Back to it</button>
     <button class="btn ghost" type="button" id="helpStats">Stats</button>
