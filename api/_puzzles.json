@@ -214,11 +214,11 @@
    "FORKED"
   ],
   "clues": [
+   "KNIFE",
    "ROAD",
-   "LIGHTNING",
    "TUNING",
    "PITCH",
-   "KNIFE"
+   "LIGHTNING"
   ],
   "close": [
    "SPOON",
@@ -229,11 +229,11 @@
    "TRIDENT"
   ],
   "why": [
+   "knife and fork",
    "a fork in the road",
-   "forked lightning",
    "a tuning fork",
    "a pitchfork",
-   "knife and fork"
+   "forked lightning"
   ]
  },
  {
