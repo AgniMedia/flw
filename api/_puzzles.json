@@ -150,65 +150,63 @@
   ]
  },
  {
-  "n": 6, "link": "have",
-  "type": "creepy",
+  "n": 6, "link": "with",
+  "type": "easy",
   "answers": [
-   "EYE",
-   "EYES"
+   "CARD",
+   "CARDS"
   ],
   "clues": [
-   "POTATO",
-   "NEEDLE",
-   "PEACOCK",
-   "STORM",
-   "BEHOLDER"
+   "WILD",
+   "POST",
+   "CREDIT",
+   "REPORT",
+   "BIRTHDAY"
   ],
   "close": [
-   "HOLE",
-   "CENTRE",
-   "CENTER",
-   "VISION",
-   "SIGHT",
-   "SPOT",
-   "IRIS",
-   "PUPIL"
+   "DECK",
+   "TICKET",
+   "NOTE",
+   "PASS",
+   "GAME",
+   "LETTER"
   ],
   "why": [
-   "a potato has eyes",
-   "the eye of a needle",
-   "the eyes on a peacock's tail",
-   "the eye of a storm",
-   "in the eye of the beholder"
+   "a wild card",
+   "a postcard",
+   "a credit card",
+   "a report card",
+   "a birthday card"
   ]
  },
  {
-  "n": 7, "link": "kind",
-  "type": "clever",
+  "n": 7, "link": "with",
+  "type": "easy",
   "answers": [
-   "BIRD",
-   "BIRDS"
+   "BOARD",
+   "BOARDS"
   ],
   "clues": [
-   "SWALLOW",
-   "CRANE",
-   "KITE",
-   "ROOK",
-   "RAVEN"
+   "DIVING",
+   "SURF",
+   "CHESS",
+   "SKATE",
+   "CHALK"
   ],
   "close": [
-   "ANIMAL",
-   "WING",
-   "FLY",
-   "FLYING",
-   "FEATHER",
-   "CROW"
+   "PLANK",
+   "TABLE",
+   "DECK",
+   "BENCH",
+   "PANEL",
+   "SPORT"
   ],
   "why": [
-   "swallow: a bird, not a gulp",
-   "crane: a bird, not a machine",
-   "kite: a bird of prey, not a toy",
-   "rook: a crow, not a chess piece",
-   "raven"
+   "a diving board",
+   "a surfboard",
+   "a chessboard",
+   "a skateboard",
+   "a chalkboard"
   ]
  },
  {
@@ -243,63 +241,63 @@
   ]
  },
  {
-  "n": 9, "link": "kind",
-  "type": "easy",
+  "n": 9, "link": "with",
+  "type": "clever",
   "answers": [
-   "FRUIT",
-   "FRUITS"
+   "BANK",
+   "BANKS"
   ],
   "clues": [
-   "DATE",
-   "PASSION",
-   "STAR",
-   "DRAGON",
-   "APPLE"
+   "RIVER",
+   "BLOOD",
+   "PIGGY",
+   "FOOD",
+   "ROBBER"
   ],
   "close": [
-   "CITRUS",
-   "BERRY",
-   "FOOD",
-   "TREE",
-   "PLANT",
-   "PALM"
+   "MONEY",
+   "SAVINGS",
+   "SHORE",
+   "VAULT",
+   "CASH",
+   "ACCOUNT"
   ],
   "why": [
-   "date: a fruit",
-   "passion fruit",
-   "star fruit",
-   "dragon fruit",
-   "apple"
+   "a river bank",
+   "a blood bank",
+   "a piggy bank",
+   "a food bank",
+   "a bank robber"
   ]
  },
  {
-  "n": 10, "link": "have",
-  "type": "creepy",
+  "n": 10, "link": "with",
+  "type": "clever",
   "answers": [
-   "NEEDLE",
-   "NEEDLES"
+   "FACE",
+   "FACES"
   ],
   "clues": [
-   "COMPASS",
-   "PINE",
-   "VINYL",
-   "HAYSTACK",
-   "SYRINGE"
+   "CLOCK",
+   "POKER",
+   "BABY",
+   "CLIFF",
+   "SMILEY"
   ],
   "close": [
-   "POINT",
-   "PIN",
-   "SHARP",
-   "THORN",
-   "SPIKE",
-   "POINTER"
+   "HEAD",
+   "MASK",
+   "HANDS",
+   "HAND",
+   "FRONT",
+   "SURFACE"
   ],
   "why": [
-   "a compass needle",
-   "pine needles",
-   "the needle on a record player",
-   "a needle in a haystack",
-   "a syringe needle"
+   "a clock face",
+   "a poker face",
+   "a baby face",
+   "a cliff face",
+   "a smiley face"
   ]
  },
  {
@@ -393,33 +391,35 @@
   ]
  },
  {
-  "n": 14, "link": "with",
-  "type": "easy",
+  "n": 14, "link": "have",
+  "type": "creepy",
   "answers": [
-   "CARD",
-   "CARDS"
+   "EYE",
+   "EYES"
   ],
   "clues": [
-   "WILD",
-   "POST",
-   "CREDIT",
-   "REPORT",
-   "BIRTHDAY"
+   "POTATO",
+   "NEEDLE",
+   "PEACOCK",
+   "STORM",
+   "BEHOLDER"
   ],
   "close": [
-   "DECK",
-   "TICKET",
-   "NOTE",
-   "PASS",
-   "GAME",
-   "LETTER"
+   "HOLE",
+   "CENTRE",
+   "CENTER",
+   "VISION",
+   "SIGHT",
+   "SPOT",
+   "IRIS",
+   "PUPIL"
   ],
   "why": [
-   "a wild card",
-   "a postcard",
-   "a credit card",
-   "a report card",
-   "a birthday card"
+   "a potato has eyes",
+   "the eye of a needle",
+   "the eyes on a peacock's tail",
+   "the eye of a storm",
+   "in the eye of the beholder"
   ]
  },
  {
@@ -546,33 +546,33 @@
   ]
  },
  {
-  "n": 19, "link": "with",
-  "type": "clever",
+  "n": 19, "link": "have",
+  "type": "creepy",
   "answers": [
-   "FACE",
-   "FACES"
+   "NEEDLE",
+   "NEEDLES"
   ],
   "clues": [
-   "CLOCK",
-   "POKER",
-   "BABY",
-   "CLIFF",
-   "SMILEY"
+   "COMPASS",
+   "PINE",
+   "VINYL",
+   "HAYSTACK",
+   "SYRINGE"
   ],
   "close": [
-   "HEAD",
-   "MASK",
-   "HANDS",
-   "HAND",
-   "FRONT",
-   "SURFACE"
+   "POINT",
+   "PIN",
+   "SHARP",
+   "THORN",
+   "SPIKE",
+   "POINTER"
   ],
   "why": [
-   "a clock face",
-   "a poker face",
-   "a baby face",
-   "a cliff face",
-   "a smiley face"
+   "a compass needle",
+   "pine needles",
+   "the needle on a record player",
+   "a needle in a haystack",
+   "a syringe needle"
   ]
  },
  {
@@ -606,63 +606,63 @@
   ]
  },
  {
-  "n": 21, "link": "with",
-  "type": "easy",
+  "n": 21, "link": "kind",
+  "type": "clever",
   "answers": [
-   "BOARD",
-   "BOARDS"
+   "BIRD",
+   "BIRDS"
   ],
   "clues": [
-   "DIVING",
-   "SURF",
-   "CHESS",
-   "SKATE",
-   "CHALK"
+   "SWALLOW",
+   "CRANE",
+   "KITE",
+   "ROOK",
+   "RAVEN"
   ],
   "close": [
-   "PLANK",
-   "TABLE",
-   "DECK",
-   "BENCH",
-   "PANEL",
-   "SPORT"
+   "ANIMAL",
+   "WING",
+   "FLY",
+   "FLYING",
+   "FEATHER",
+   "CROW"
   ],
   "why": [
-   "a diving board",
-   "a surfboard",
-   "a chessboard",
-   "a skateboard",
-   "a chalkboard"
+   "swallow: a bird, not a gulp",
+   "crane: a bird, not a machine",
+   "kite: a bird of prey, not a toy",
+   "rook: a crow, not a chess piece",
+   "raven"
   ]
  },
  {
-  "n": 22, "link": "with",
-  "type": "clever",
+  "n": 22, "link": "kind",
+  "type": "easy",
   "answers": [
-   "BANK",
-   "BANKS"
+   "FRUIT",
+   "FRUITS"
   ],
   "clues": [
-   "RIVER",
-   "BLOOD",
-   "PIGGY",
-   "FOOD",
-   "ROBBER"
+   "DATE",
+   "PASSION",
+   "STAR",
+   "DRAGON",
+   "APPLE"
   ],
   "close": [
-   "MONEY",
-   "SAVINGS",
-   "SHORE",
-   "VAULT",
-   "CASH",
-   "ACCOUNT"
+   "CITRUS",
+   "BERRY",
+   "FOOD",
+   "TREE",
+   "PLANT",
+   "PALM"
   ],
   "why": [
-   "a river bank",
-   "a blood bank",
-   "a piggy bank",
-   "a food bank",
-   "a bank robber"
+   "date: a fruit",
+   "passion fruit",
+   "star fruit",
+   "dragon fruit",
+   "apple"
   ]
  },
  {
