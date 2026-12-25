@@ -7,7 +7,6 @@
     cut(fn)                          jump cut: blackout, lamp flicker, shake, then fn()
     feed(word, fromEl, pos)          a wrong word flies into its mouth (Promise)
     spell(word, fromEl, pos)         the right word glows and flies at him as sparkles (Promise)
-    creep(elapsedMs, totalMs)        restart the slow creep within the current stage
     sulk(), banish(pos)              the win: a sulky face, then a poof and a splash (Promises)
     hear(fromEl)                     a wrong word is spoken: ripples, ears up, he turns to you (Promise)
     wiggle(), lick()                 little moods after it moves closer or eats
@@ -192,7 +191,7 @@ ${eye(-23)}${eye(23)}
 
       <g class="creature">
         <g class="cpos" transform="translate(690 393) scale(.36)">
-          <g class="creep"><g class="twitch">${creature()}</g></g>
+          <g class="twitch">${creature()}</g>
         </g>
       </g>
       <g class="fx"></g>
@@ -367,14 +366,6 @@ ${eye(-23)}${eye(23)}
     shake();
   }
 
-  function creep(elapsed, total) {
-    const g = q(".creep");
-    g.style.animation = "none"; void g.getBoundingClientRect();
-    g.style.animation = "";
-    g.style.animationDuration = total + "ms";
-    g.style.animationDelay = -Math.min(elapsed, total) + "ms";
-  }
-
   // A wrong word is said out loud: sound ripples out from it, his ears prick up and he snaps round to face you.
   function hear(fromEl) {
     if (reduced()) return Promise.resolve();
@@ -547,5 +538,5 @@ ${eye(-23)}${eye(23)}
     await wait(300);
   }
 
-  BY.scene = { mount, show, setWinter, cut, hear, feed, spell, creep, sulk, banish, wiggle, lick, setStrip, devour, label, flick, reduced };
+  BY.scene = { mount, show, setWinter, cut, hear, feed, spell, sulk, banish, wiggle, lick, setStrip, devour, label, flick, reduced };
 })();

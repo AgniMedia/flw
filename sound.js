@@ -136,8 +136,6 @@
       noise(t + 0.2, 0.1, { f0: 800, f1: 300, q: 1.2, vol: 0.5 });
       tone(t + 0.3, 0.55, { wave: "sawtooth", f0: 95, f1: 60, vol: 0.12, attack: 0.05 });
     }),
-    // last seconds of the clock: a quiet tick
-    tick: () => play(t => tone(t, 0.04, { wave: "square", f0: 1800, vol: 0.04, attack: 0.002 })),
     ambient, ambientStop,
     on,
     set(v) { const s = store(); if (!s) return; s.prefs.sound = !!v; s.save(); if (v) ready(); else ambientStop(); }

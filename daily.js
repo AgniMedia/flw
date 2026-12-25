@@ -4,7 +4,7 @@
 
   // Test-only overrides, honoured on localhost or a local file and nowhere else:
   //   ?now=2026-12-22T23:59:45   pretend the clock reads this (local time) at load, then runs on
-  //   ?step=5                    a 5-second clock instead of 30
+  //   ?nudge=5                   the "Stuck?" reminder after 5 seconds
   //   ?fresh                     ignore and clear saved progress
   const local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
   const qs = local ? new URLSearchParams(location.search) : new URLSearchParams();
@@ -14,7 +14,7 @@
     if (!isNaN(t)) offset = t - Date.now();
   }
   const now = () => Date.now() + offset;
-  const stepMs = (local && +qs.get("step") > 0 ? +qs.get("step") : C.STEP_SECONDS) * 1000;
+  const nudgeMs = (local && +qs.get("nudge") > 0 ? +qs.get("nudge") : C.NUDGE_SECONDS) * 1000;
 
   // Whole days between two local calendar dates, immune to daylight-saving shifts.
   function dayIndex(ts) {
@@ -91,16 +91,12 @@
     });
   }
 
-  const fmtTime = ms => {
-    const s = Math.max(0, Math.round(ms / 1000));
-    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-  };
   const fmtClock = ms => {
     const s = Math.max(0, Math.floor(ms / 1000));
     return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":");
   };
 
   window.BY = Object.assign(window.BY || {}, {
-    local, qs, now, stepMs, dayIndex, todayNumber, prelaunch, winter, msToLaunch, puzzle, loadPuzzle, msToMidnight, clean, matches, solvesAsPhrase, fmtTime, fmtClock
+    local, qs, now, nudgeMs, dayIndex, todayNumber, prelaunch, winter, msToLaunch, puzzle, loadPuzzle, msToMidnight, clean, matches, solvesAsPhrase, fmtClock
   });
 })();

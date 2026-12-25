@@ -23,10 +23,10 @@
   }
 
   // A game record:
-  // { n, t0, t1, nextAt, result: 0 live | 1 won | -1 lost, winStage,
-  //   steps: [{ k: "guess" | "reveal" | "clock", w?: "WORD", at }], close: ["WORD"] }
+  // { n, t0, t1, result: 0 live | 1 won | -1 lost, winStage,
+  //   steps: [{ k: "guess" | "reveal" (or "clock", from before 26 Dec 2026), w?: "WORD", at }], close: ["WORD"] }
   function game(n) {
-    return mem.games[n] || (mem.games[n] = { n, t0: 0, t1: 0, nextAt: 0, result: 0, winStage: null, steps: [], close: [] });
+    return mem.games[n] || (mem.games[n] = { n, t0: 0, t1: 0, result: 0, winStage: null, steps: [], close: [] });
   }
 
   function stats(todayN) {

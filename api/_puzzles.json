@@ -60,32 +60,31 @@
  },
  {
   "n": 3, "link": "with",
-  "type": "clever",
+  "type": "easy",
   "answers": [
-   "JAM",
-   "JAMS"
+   "BALL",
+   "BALLS"
   ],
   "clues": [
-   "SESSION",
-   "PAPER",
-   "LOG",
-   "STRAWBERRY",
-   "TOAST"
+   "SNOW",
+   "FOOT",
+   "EYE",
+   "CRYSTAL",
+   "BASKET"
   ],
   "close": [
-   "JELLY",
-   "PRESERVE",
-   "MARMALADE",
-   "TRAFFIC",
-   "STUCK",
-   "CONSERVE"
+   "SPORT",
+   "GAME",
+   "GLOBE",
+   "SPHERE",
+   "ROUND"
   ],
   "why": [
-   "a jam session",
-   "a paper jam in the printer",
-   "a log jam",
-   "strawberry jam",
-   "jam on toast"
+   "snowball",
+   "football",
+   "eyeball",
+   "crystal ball",
+   "basketball"
   ]
  },
  {
@@ -903,6 +902,36 @@
    "hair roots",
    "a tooth's root",
    "tree roots"
+  ]
+ },
+ {
+  "n": 31, "link": "with",
+  "type": "clever",
+  "answers": [
+   "JAM",
+   "JAMS"
+  ],
+  "clues": [
+   "SESSION",
+   "PAPER",
+   "LOG",
+   "STRAWBERRY",
+   "TOAST"
+  ],
+  "close": [
+   "JELLY",
+   "PRESERVE",
+   "MARMALADE",
+   "TRAFFIC",
+   "STUCK",
+   "CONSERVE"
+  ],
+  "why": [
+   "a jam session",
+   "a paper jam in the printer",
+   "a log jam",
+   "strawberry jam",
+   "jam on toast"
   ]
  }
 ]
