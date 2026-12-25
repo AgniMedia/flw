@@ -331,159 +331,184 @@
   ]
  },
  {
-  "n": 12, "link": "with",
-  "type": "clever",
+  "n": 12, "link": "have",
+  "type": "easy",
   "answers": [
-   "CROWN",
-   "CROWNS"
+   "SHELL",
+   "SHELLS"
   ],
   "clues": [
-   "TOOTH",
-   "THORNS",
-   "TREE",
-   "PINEAPPLE",
-   "QUEEN"
+   "TACO",
+   "NUT",
+   "EGG",
+   "SNAIL",
+   "TORTOISE"
   ],
   "close": [
-   "TOP",
-   "HEAD",
-   "KING",
-   "ROYAL",
-   "TIARA"
+   "CASE",
+   "HUSK",
+   "ARMOUR",
+   "ARMOR",
+   "CRUST"
   ],
   "why": [
-   "a dental crown",
-   "a crown of thorns",
-   "the crown of a tree",
-   "a pineapple's leafy crown",
-   "a queen's crown"
+   "a taco shell",
+   "a nutshell",
+   "an eggshell",
+   "a snail shell",
+   "a tortoise shell"
   ]
  },
  {
-  "n": 13, "link": "have",
-  "type": "creepy",
+  "n": 13, "link": "kind",
+  "type": "easy",
   "answers": [
-   "TONGUE",
-   "TONGUES"
+   "FRUIT",
+   "FRUITS"
   ],
   "clues": [
-   "SHOE",
-   "BELL",
-   "FLAME",
-   "SNAKE",
-   "CHAMELEON"
+   "DATE",
+   "PASSION",
+   "STAR",
+   "DRAGON",
+   "APPLE"
   ],
   "close": [
-   "LACE",
-   "LICK",
-   "TASTE",
-   "MOUTH",
-   "LIP",
-   "FORK",
-   "CLAPPER"
+   "CITRUS",
+   "BERRY",
+   "FOOD",
+   "TREE",
+   "PLANT",
+   "PALM"
   ],
   "why": [
-   "the tongue of a shoe",
-   "a bell's clapper is its tongue",
-   "tongues of flame",
-   "a snake's forked tongue",
-   "a chameleon's sticky tongue"
+   "date: a fruit",
+   "passion fruit",
+   "star fruit",
+   "dragon fruit",
+   "apple"
   ]
  },
  {
   "n": 14, "link": "have",
   "type": "creepy",
   "answers": [
-   "EYE",
-   "EYES"
+   "CLAW",
+   "CLAWS",
+   "CLAWED"
   ],
   "clues": [
-   "POTATO",
-   "NEEDLE",
-   "PEACOCK",
-   "STORM",
-   "BEHOLDER"
+   "HAMMER",
+   "CRAB",
+   "EAGLE",
+   "BEAR",
+   "CAT"
   ],
   "close": [
-   "HOLE",
-   "CENTRE",
-   "CENTER",
-   "VISION",
-   "SIGHT",
-   "SPOT",
-   "IRIS",
-   "PUPIL"
+   "NAIL",
+   "TALON",
+   "PAW",
+   "PINCER",
+   "HOOK"
   ],
   "why": [
-   "a potato has eyes",
-   "the eye of a needle",
-   "the eyes on a peacock's tail",
-   "the eye of a storm",
-   "in the eye of the beholder"
+   "a claw hammer",
+   "a crab's claw",
+   "an eagle's claws",
+   "a bear's claws",
+   "a cat's claws"
   ]
  },
  {
-  "n": 15, "link": "kind",
-  "type": "clever",
-  "answers": [
-   "SPIDER",
-   "SPIDERS",
-   "ARACHNID",
-   "ARACHNIDS"
-  ],
-  "clues": [
-   "WIDOW",
-   "WOLF",
-   "TRAPDOOR",
-   "JUMPING",
-   "TARANTULA"
-  ],
-  "close": [
-   "INSECT",
-   "BUG",
-   "CREATURE",
-   "WEB"
-  ],
-  "why": [
-   "black widow spider",
-   "wolf spider",
-   "trapdoor spider",
-   "jumping spider",
-   "tarantula"
-  ]
- },
- {
-  "n": 16, "link": "kind",
+  "n": 15, "link": "with",
   "type": "easy",
   "answers": [
-   "KNOT",
-   "KNOTS"
+   "PAN",
+   "PANS"
   ],
   "clues": [
-   "GRANNY",
-   "REEF",
-   "SLIP",
-   "HITCH",
-   "BOWLINE"
+   "DUST",
+   "BED",
+   "PETER",
+   "SAUCE",
+   "FRYING"
   ],
   "close": [
-   "ROPE",
-   "TIE",
-   "LOOP",
-   "SAILING",
-   "SAILOR",
-   "LASSO"
+   "POT",
+   "SKILLET",
+   "WOK",
+   "TIN",
+   "TRAY",
+   "KITCHEN"
   ],
   "why": [
-   "granny knot",
-   "reef knot",
-   "slip knot",
-   "a hitch is a knot",
-   "bowline knot"
+   "a dustpan",
+   "a bedpan",
+   "Peter Pan",
+   "a saucepan",
+   "a frying pan"
   ]
  },
  {
-  "n": 17, "link": "have",
+  "n": 16, "link": "have",
+  "type": "clever",
+  "answers": [
+   "TAIL",
+   "TAILS"
+  ],
+  "clues": [
+   "COIN",
+   "COMET",
+   "SHIRT",
+   "PLANE",
+   "FOX"
+  ],
+  "close": [
+   "END",
+   "BACK",
+   "BOTTOM",
+   "TRAIL"
+  ],
+  "why": [
+   "heads or tails",
+   "a comet's tail",
+   "a shirt tail",
+   "a plane's tail",
+   "a fox's tail"
+  ]
+ },
+ {
+  "n": 17, "link": "kind",
+  "type": "easy",
+  "answers": [
+   "DANCE",
+   "DANCES",
+   "DANCING"
+  ],
+  "clues": [
+   "SWING",
+   "TWIST",
+   "TANGO",
+   "JIVE",
+   "WALTZ"
+  ],
+  "close": [
+   "MOVE",
+   "STEP",
+   "BALLROOM",
+   "MUSIC",
+   "SONG"
+  ],
+  "why": [
+   "swing",
+   "the twist",
+   "tango",
+   "jive",
+   "waltz"
+  ]
+ },
+ {
+  "n": 18, "link": "have",
   "type": "creepy",
   "answers": [
    "SPINE",
@@ -513,7 +538,7 @@
   ]
  },
  {
-  "n": 18, "link": "do",
+  "n": 19, "link": "do",
   "type": "clever",
   "answers": [
    "RISE",
@@ -546,67 +571,68 @@
   ]
  },
  {
-  "n": 19, "link": "have",
+  "n": 20, "link": "with",
+  "type": "clever",
+  "answers": [
+   "CROWN",
+   "CROWNS"
+  ],
+  "clues": [
+   "TOOTH",
+   "THORNS",
+   "TREE",
+   "PINEAPPLE",
+   "QUEEN"
+  ],
+  "close": [
+   "TOP",
+   "HEAD",
+   "KING",
+   "ROYAL",
+   "TIARA"
+  ],
+  "why": [
+   "a dental crown",
+   "a crown of thorns",
+   "the crown of a tree",
+   "a pineapple's leafy crown",
+   "a queen's crown"
+  ]
+ },
+ {
+  "n": 21, "link": "have",
   "type": "creepy",
   "answers": [
+   "EYE",
+   "EYES"
+  ],
+  "clues": [
+   "POTATO",
    "NEEDLE",
-   "NEEDLES"
-  ],
-  "clues": [
-   "COMPASS",
-   "PINE",
-   "VINYL",
-   "HAYSTACK",
-   "SYRINGE"
+   "PEACOCK",
+   "STORM",
+   "BEHOLDER"
   ],
   "close": [
-   "POINT",
-   "PIN",
-   "SHARP",
-   "THORN",
-   "SPIKE",
-   "POINTER"
+   "HOLE",
+   "CENTRE",
+   "CENTER",
+   "VISION",
+   "SIGHT",
+   "SPOT",
+   "IRIS",
+   "PUPIL"
   ],
   "why": [
-   "a compass needle",
-   "pine needles",
-   "the needle on a record player",
-   "a needle in a haystack",
-   "a syringe needle"
+   "a potato has eyes",
+   "the eye of a needle",
+   "the eyes on a peacock's tail",
+   "the eye of a storm",
+   "in the eye of the beholder"
   ]
  },
  {
-  "n": 20, "link": "have",
-  "type": "creepy",
-  "answers": [
-   "CLAW",
-   "CLAWS",
-   "CLAWED"
-  ],
-  "clues": [
-   "HAMMER",
-   "CRAB",
-   "EAGLE",
-   "BEAR",
-   "CAT"
-  ],
-  "close": [
-   "NAIL",
-   "TALON",
-   "PAW",
-   "PINCER",
-   "HOOK"
-  ],
-  "why": [
-   "a claw hammer",
-   "a crab's claw",
-   "an eagle's claws",
-   "a bear's claws",
-   "a cat's claws"
-  ]
- },
- {
-  "n": 21, "link": "kind",
+  "n": 22, "link": "kind",
   "type": "clever",
   "answers": [
    "BIRD",
@@ -636,154 +662,37 @@
   ]
  },
  {
-  "n": 22, "link": "kind",
-  "type": "easy",
-  "answers": [
-   "FRUIT",
-   "FRUITS"
-  ],
-  "clues": [
-   "DATE",
-   "PASSION",
-   "STAR",
-   "DRAGON",
-   "APPLE"
-  ],
-  "close": [
-   "CITRUS",
-   "BERRY",
-   "FOOD",
-   "TREE",
-   "PLANT",
-   "PALM"
-  ],
-  "why": [
-   "date: a fruit",
-   "passion fruit",
-   "star fruit",
-   "dragon fruit",
-   "apple"
-  ]
- },
- {
   "n": 23, "link": "have",
-  "type": "easy",
-  "answers": [
-   "SHELL",
-   "SHELLS"
-  ],
-  "clues": [
-   "TACO",
-   "NUT",
-   "EGG",
-   "SNAIL",
-   "TORTOISE"
-  ],
-  "close": [
-   "CASE",
-   "HUSK",
-   "ARMOUR",
-   "ARMOR",
-   "CRUST"
-  ],
-  "why": [
-   "a taco shell",
-   "a nutshell",
-   "an eggshell",
-   "a snail shell",
-   "a tortoise shell"
-  ]
- },
- {
-  "n": 24, "link": "have",
   "type": "creepy",
   "answers": [
-   "HEART",
-   "HEARTS"
+   "NEEDLE",
+   "NEEDLES"
   ],
   "clues": [
-   "MATTER",
-   "ARTICHOKE",
-   "CITY",
-   "DECK",
-   "VALENTINE"
+   "COMPASS",
+   "PINE",
+   "VINYL",
+   "HAYSTACK",
+   "SYRINGE"
   ],
   "close": [
-   "CORE",
-   "CENTRE",
-   "CENTER",
-   "LOVE",
-   "MIDDLE"
+   "POINT",
+   "PIN",
+   "SHARP",
+   "THORN",
+   "SPIKE",
+   "POINTER"
   ],
   "why": [
-   "the heart of the matter",
-   "an artichoke heart",
-   "the heart of the city",
-   "a deck has hearts",
-   "a valentine's heart"
+   "a compass needle",
+   "pine needles",
+   "the needle on a record player",
+   "a needle in a haystack",
+   "a syringe needle"
   ]
  },
  {
-  "n": 25, "link": "have",
-  "type": "clever",
-  "answers": [
-   "ROOT",
-   "ROOTS"
-  ],
-  "clues": [
-   "WORD",
-   "PROBLEM",
-   "HAIR",
-   "TOOTH",
-   "TREE"
-  ],
-  "close": [
-   "ORIGIN",
-   "SOURCE",
-   "BASE",
-   "STEM",
-   "CAUSE"
-  ],
-  "why": [
-   "the root of a word",
-   "the root of a problem",
-   "hair roots",
-   "a tooth's root",
-   "tree roots"
-  ]
- },
- {
-  "n": 26, "link": "with",
-  "type": "easy",
-  "answers": [
-   "PAN",
-   "PANS"
-  ],
-  "clues": [
-   "DUST",
-   "BED",
-   "PETER",
-   "SAUCE",
-   "FRYING"
-  ],
-  "close": [
-   "POT",
-   "SKILLET",
-   "WOK",
-   "TIN",
-   "TRAY",
-   "KITCHEN"
-  ],
-  "why": [
-   "a dustpan",
-   "a bedpan",
-   "Peter Pan",
-   "a saucepan",
-   "a frying pan"
-  ]
- },
- {
-  "n": 27, "link": "kind",
+  "n": 24, "link": "kind",
   "type": "clever",
   "answers": [
    "MOON",
@@ -817,37 +726,7 @@
   ]
  },
  {
-  "n": 28, "link": "kind",
-  "type": "easy",
-  "answers": [
-   "DANCE",
-   "DANCES",
-   "DANCING"
-  ],
-  "clues": [
-   "SWING",
-   "TWIST",
-   "TANGO",
-   "JIVE",
-   "WALTZ"
-  ],
-  "close": [
-   "MOVE",
-   "STEP",
-   "BALLROOM",
-   "MUSIC",
-   "SONG"
-  ],
-  "why": [
-   "swing",
-   "the twist",
-   "tango",
-   "jive",
-   "waltz"
-  ]
- },
- {
-  "n": 29, "link": "with",
+  "n": 25, "link": "with",
   "type": "clever",
   "answers": [
    "CRAWL",
@@ -878,31 +757,152 @@
   ]
  },
  {
+  "n": 26, "link": "have",
+  "type": "creepy",
+  "answers": [
+   "HEART",
+   "HEARTS"
+  ],
+  "clues": [
+   "MATTER",
+   "ARTICHOKE",
+   "CITY",
+   "DECK",
+   "VALENTINE"
+  ],
+  "close": [
+   "CORE",
+   "CENTRE",
+   "CENTER",
+   "LOVE",
+   "MIDDLE"
+  ],
+  "why": [
+   "the heart of the matter",
+   "an artichoke heart",
+   "the heart of the city",
+   "a deck has hearts",
+   "a valentine's heart"
+  ]
+ },
+ {
+  "n": 27, "link": "kind",
+  "type": "clever",
+  "answers": [
+   "SPIDER",
+   "SPIDERS",
+   "ARACHNID",
+   "ARACHNIDS"
+  ],
+  "clues": [
+   "WIDOW",
+   "WOLF",
+   "TRAPDOOR",
+   "JUMPING",
+   "TARANTULA"
+  ],
+  "close": [
+   "INSECT",
+   "BUG",
+   "CREATURE",
+   "WEB"
+  ],
+  "why": [
+   "black widow spider",
+   "wolf spider",
+   "trapdoor spider",
+   "jumping spider",
+   "tarantula"
+  ]
+ },
+ {
+  "n": 28, "link": "have",
+  "type": "creepy",
+  "answers": [
+   "TONGUE",
+   "TONGUES"
+  ],
+  "clues": [
+   "SHOE",
+   "BELL",
+   "FLAME",
+   "SNAKE",
+   "CHAMELEON"
+  ],
+  "close": [
+   "LACE",
+   "LICK",
+   "TASTE",
+   "MOUTH",
+   "LIP",
+   "FORK",
+   "CLAPPER"
+  ],
+  "why": [
+   "the tongue of a shoe",
+   "a bell's clapper is its tongue",
+   "tongues of flame",
+   "a snake's forked tongue",
+   "a chameleon's sticky tongue"
+  ]
+ },
+ {
+  "n": 29, "link": "kind",
+  "type": "easy",
+  "answers": [
+   "KNOT",
+   "KNOTS"
+  ],
+  "clues": [
+   "GRANNY",
+   "REEF",
+   "SLIP",
+   "HITCH",
+   "BOWLINE"
+  ],
+  "close": [
+   "ROPE",
+   "TIE",
+   "LOOP",
+   "SAILING",
+   "SAILOR",
+   "LASSO"
+  ],
+  "why": [
+   "granny knot",
+   "reef knot",
+   "slip knot",
+   "a hitch is a knot",
+   "bowline knot"
+  ]
+ },
+ {
   "n": 30, "link": "have",
   "type": "clever",
   "answers": [
-   "TAIL",
-   "TAILS"
+   "ROOT",
+   "ROOTS"
   ],
   "clues": [
-   "COIN",
-   "COMET",
-   "SHIRT",
-   "PLANE",
-   "FOX"
+   "WORD",
+   "PROBLEM",
+   "HAIR",
+   "TOOTH",
+   "TREE"
   ],
   "close": [
-   "END",
-   "BACK",
-   "BOTTOM",
-   "TRAIL"
+   "ORIGIN",
+   "SOURCE",
+   "BASE",
+   "STEM",
+   "CAUSE"
   ],
   "why": [
-   "heads or tails",
-   "a comet's tail",
-   "a shirt tail",
-   "a plane's tail",
-   "a fox's tail"
+   "the root of a word",
+   "the root of a problem",
+   "hair roots",
+   "a tooth's root",
+   "tree roots"
   ]
  }
 ]
