@@ -95,11 +95,11 @@
    "KEYS"
   ],
   "clues": [
-   "FLORIDA",
+   "PIANO",
+   "LOCK",
    "MAP",
    "SONG",
-   "PIANO",
-   "LOCK"
+   "FLORIDA"
   ],
   "close": [
    "CODE",
@@ -109,11 +109,11 @@
    "BUTTON"
   ],
   "why": [
-   "the Florida Keys",
+   "piano keys",
+   "a lock's key",
    "a map key",
    "a song is in a key",
-   "piano keys",
-   "a lock's key"
+   "the Florida Keys"
   ]
  },
  {
