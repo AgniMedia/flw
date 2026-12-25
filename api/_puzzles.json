@@ -59,36 +59,33 @@
   ]
  },
  {
-  "n": 3, "link": "have",
-  "type": "creepy",
+  "n": 3, "link": "with",
+  "type": "clever",
   "answers": [
-   "TEETH",
-   "TOOTH",
-   "TOOTHED"
+   "JAM",
+   "JAMS"
   ],
   "clues": [
-   "COMB",
-   "ZIPPER",
-   "SAW",
-   "GEAR",
-   "SHARK"
+   "SESSION",
+   "PAPER",
+   "LOG",
+   "STRAWBERRY",
+   "TOAST"
   ],
   "close": [
-   "BLADE",
-   "SHARP",
-   "EDGE",
-   "BITE",
-   "JAW",
-   "FANG",
-   "SPIKE",
-   "JAWS"
+   "JELLY",
+   "PRESERVE",
+   "MARMALADE",
+   "TRAFFIC",
+   "STUCK",
+   "CONSERVE"
   ],
   "why": [
-   "a comb has teeth",
-   "a zipper has teeth",
-   "a saw has teeth",
-   "a gear has teeth",
-   "a shark has rows of them"
+   "a jam session",
+   "a paper jam in the printer",
+   "a log jam",
+   "strawberry jam",
+   "jam on toast"
   ]
  },
  {
@@ -301,33 +298,33 @@
   ]
  },
  {
-  "n": 11, "link": "with",
-  "type": "clever",
+  "n": 11, "link": "kind",
+  "type": "easy",
   "answers": [
-   "JAM",
-   "JAMS"
+   "FRUIT",
+   "FRUITS"
   ],
   "clues": [
-   "SESSION",
-   "PAPER",
-   "LOG",
-   "STRAWBERRY",
-   "TOAST"
+   "DATE",
+   "PASSION",
+   "STAR",
+   "DRAGON",
+   "APPLE"
   ],
   "close": [
-   "JELLY",
-   "PRESERVE",
-   "MARMALADE",
-   "TRAFFIC",
-   "STUCK",
-   "CONSERVE"
+   "CITRUS",
+   "BERRY",
+   "FOOD",
+   "TREE",
+   "PLANT",
+   "PALM"
   ],
   "why": [
-   "a jam session",
-   "a paper jam in the printer",
-   "a log jam",
-   "strawberry jam",
-   "jam on toast"
+   "date: a fruit",
+   "passion fruit",
+   "star fruit",
+   "dragon fruit",
+   "apple"
   ]
  },
  {
@@ -363,30 +360,30 @@
   "n": 13, "link": "kind",
   "type": "easy",
   "answers": [
-   "FRUIT",
-   "FRUITS"
+   "DANCE",
+   "DANCES",
+   "DANCING"
   ],
   "clues": [
-   "DATE",
-   "PASSION",
-   "STAR",
-   "DRAGON",
-   "APPLE"
+   "SWING",
+   "TWIST",
+   "TANGO",
+   "JIVE",
+   "WALTZ"
   ],
   "close": [
-   "CITRUS",
-   "BERRY",
-   "FOOD",
-   "TREE",
-   "PLANT",
-   "PALM"
+   "MOVE",
+   "STEP",
+   "BALLROOM",
+   "MUSIC",
+   "SONG"
   ],
   "why": [
-   "date: a fruit",
-   "passion fruit",
-   "star fruit",
-   "dragon fruit",
-   "apple"
+   "swing",
+   "the twist",
+   "tango",
+   "jive",
+   "waltz"
   ]
  },
  {
@@ -478,67 +475,7 @@
   ]
  },
  {
-  "n": 17, "link": "kind",
-  "type": "easy",
-  "answers": [
-   "DANCE",
-   "DANCES",
-   "DANCING"
-  ],
-  "clues": [
-   "SWING",
-   "TWIST",
-   "TANGO",
-   "JIVE",
-   "WALTZ"
-  ],
-  "close": [
-   "MOVE",
-   "STEP",
-   "BALLROOM",
-   "MUSIC",
-   "SONG"
-  ],
-  "why": [
-   "swing",
-   "the twist",
-   "tango",
-   "jive",
-   "waltz"
-  ]
- },
- {
-  "n": 18, "link": "have",
-  "type": "creepy",
-  "answers": [
-   "SPINE",
-   "SPINES"
-  ],
-  "clues": [
-   "BOOK",
-   "CACTUS",
-   "URCHIN",
-   "HEDGEHOG",
-   "PORCUPINE"
-  ],
-  "close": [
-   "SPIKE",
-   "QUILL",
-   "BACK",
-   "BONE",
-   "THORN",
-   "PRICKLE"
-  ],
-  "why": [
-   "the spine of a book",
-   "cactus spines",
-   "sea urchin spines",
-   "hedgehog spines",
-   "porcupine spines"
-  ]
- },
- {
-  "n": 19, "link": "do",
+  "n": 17, "link": "do",
   "type": "clever",
   "answers": [
    "RISE",
@@ -571,7 +508,100 @@
   ]
  },
  {
-  "n": 20, "link": "with",
+  "n": 18, "link": "have",
+  "type": "creepy",
+  "answers": [
+   "TEETH",
+   "TOOTH",
+   "TOOTHED"
+  ],
+  "clues": [
+   "COMB",
+   "ZIPPER",
+   "SAW",
+   "GEAR",
+   "SHARK"
+  ],
+  "close": [
+   "BLADE",
+   "SHARP",
+   "EDGE",
+   "BITE",
+   "JAW",
+   "FANG",
+   "SPIKE",
+   "JAWS"
+  ],
+  "why": [
+   "a comb has teeth",
+   "a zipper has teeth",
+   "a saw has teeth",
+   "a gear has teeth",
+   "a shark has rows of them"
+  ]
+ },
+ {
+  "n": 19, "link": "kind",
+  "type": "clever",
+  "answers": [
+   "BIRD",
+   "BIRDS"
+  ],
+  "clues": [
+   "SWALLOW",
+   "CRANE",
+   "KITE",
+   "ROOK",
+   "RAVEN"
+  ],
+  "close": [
+   "ANIMAL",
+   "WING",
+   "FLY",
+   "FLYING",
+   "FEATHER",
+   "CROW"
+  ],
+  "why": [
+   "swallow: a bird, not a gulp",
+   "crane: a bird, not a machine",
+   "kite: a bird of prey, not a toy",
+   "rook: a crow, not a chess piece",
+   "raven"
+  ]
+ },
+ {
+  "n": 20, "link": "have",
+  "type": "creepy",
+  "answers": [
+   "SPINE",
+   "SPINES"
+  ],
+  "clues": [
+   "BOOK",
+   "CACTUS",
+   "URCHIN",
+   "HEDGEHOG",
+   "PORCUPINE"
+  ],
+  "close": [
+   "SPIKE",
+   "QUILL",
+   "BACK",
+   "BONE",
+   "THORN",
+   "PRICKLE"
+  ],
+  "why": [
+   "the spine of a book",
+   "cactus spines",
+   "sea urchin spines",
+   "hedgehog spines",
+   "porcupine spines"
+  ]
+ },
+ {
+  "n": 21, "link": "with",
   "type": "clever",
   "answers": [
    "CROWN",
@@ -600,7 +630,7 @@
   ]
  },
  {
-  "n": 21, "link": "have",
+  "n": 22, "link": "have",
   "type": "creepy",
   "answers": [
    "EYE",
@@ -632,67 +662,7 @@
   ]
  },
  {
-  "n": 22, "link": "kind",
-  "type": "clever",
-  "answers": [
-   "BIRD",
-   "BIRDS"
-  ],
-  "clues": [
-   "SWALLOW",
-   "CRANE",
-   "KITE",
-   "ROOK",
-   "RAVEN"
-  ],
-  "close": [
-   "ANIMAL",
-   "WING",
-   "FLY",
-   "FLYING",
-   "FEATHER",
-   "CROW"
-  ],
-  "why": [
-   "swallow: a bird, not a gulp",
-   "crane: a bird, not a machine",
-   "kite: a bird of prey, not a toy",
-   "rook: a crow, not a chess piece",
-   "raven"
-  ]
- },
- {
-  "n": 23, "link": "have",
-  "type": "creepy",
-  "answers": [
-   "NEEDLE",
-   "NEEDLES"
-  ],
-  "clues": [
-   "COMPASS",
-   "PINE",
-   "VINYL",
-   "HAYSTACK",
-   "SYRINGE"
-  ],
-  "close": [
-   "POINT",
-   "PIN",
-   "SHARP",
-   "THORN",
-   "SPIKE",
-   "POINTER"
-  ],
-  "why": [
-   "a compass needle",
-   "pine needles",
-   "the needle on a record player",
-   "a needle in a haystack",
-   "a syringe needle"
-  ]
- },
- {
-  "n": 24, "link": "kind",
+  "n": 23, "link": "kind",
   "type": "clever",
   "answers": [
    "MOON",
@@ -726,34 +696,63 @@
   ]
  },
  {
-  "n": 25, "link": "with",
-  "type": "clever",
+  "n": 24, "link": "have",
+  "type": "creepy",
   "answers": [
-   "CRAWL",
-   "CRAWLS",
-   "CRAWLING",
-   "CRAWLED"
+   "NEEDLE",
+   "NEEDLES"
   ],
   "clues": [
-   "PUB",
-   "TRAFFIC",
-   "SKIN",
-   "BABY",
-   "WORM"
+   "COMPASS",
+   "PINE",
+   "VINYL",
+   "HAYSTACK",
+   "SYRINGE"
   ],
   "close": [
-   "CREEP",
-   "SLOW",
-   "MOVE",
-   "WRIGGLE",
-   "SLITHER"
+   "POINT",
+   "PIN",
+   "SHARP",
+   "THORN",
+   "SPIKE",
+   "POINTER"
   ],
   "why": [
-   "a pub crawl",
-   "traffic crawls",
-   "your skin crawls",
-   "babies crawl",
-   "worms crawl"
+   "a compass needle",
+   "pine needles",
+   "the needle on a record player",
+   "a needle in a haystack",
+   "a syringe needle"
+  ]
+ },
+ {
+  "n": 25, "link": "kind",
+  "type": "clever",
+  "answers": [
+   "SPIDER",
+   "SPIDERS",
+   "ARACHNID",
+   "ARACHNIDS"
+  ],
+  "clues": [
+   "WIDOW",
+   "WOLF",
+   "TRAPDOOR",
+   "JUMPING",
+   "TARANTULA"
+  ],
+  "close": [
+   "INSECT",
+   "BUG",
+   "CREATURE",
+   "WEB"
+  ],
+  "why": [
+   "black widow spider",
+   "wolf spider",
+   "trapdoor spider",
+   "jumping spider",
+   "tarantula"
   ]
  },
  {
@@ -786,33 +785,34 @@
   ]
  },
  {
-  "n": 27, "link": "kind",
+  "n": 27, "link": "with",
   "type": "clever",
   "answers": [
-   "SPIDER",
-   "SPIDERS",
-   "ARACHNID",
-   "ARACHNIDS"
+   "CRAWL",
+   "CRAWLS",
+   "CRAWLING",
+   "CRAWLED"
   ],
   "clues": [
-   "WIDOW",
-   "WOLF",
-   "TRAPDOOR",
-   "JUMPING",
-   "TARANTULA"
+   "PUB",
+   "TRAFFIC",
+   "SKIN",
+   "BABY",
+   "WORM"
   ],
   "close": [
-   "INSECT",
-   "BUG",
-   "CREATURE",
-   "WEB"
+   "CREEP",
+   "SLOW",
+   "MOVE",
+   "WRIGGLE",
+   "SLITHER"
   ],
   "why": [
-   "black widow spider",
-   "wolf spider",
-   "trapdoor spider",
-   "jumping spider",
-   "tarantula"
+   "a pub crawl",
+   "traffic crawls",
+   "your skin crawls",
+   "babies crawl",
+   "worms crawl"
   ]
  },
  {
