@@ -60,31 +60,32 @@
  },
  {
   "n": 3, "link": "with",
-  "type": "easy",
+  "type": "clever",
   "answers": [
-   "BALL",
-   "BALLS"
+   "BANK",
+   "BANKS"
   ],
   "clues": [
-   "SNOW",
-   "FOOT",
-   "EYE",
-   "CRYSTAL",
-   "BASKET"
+   "RIVER",
+   "BLOOD",
+   "PIGGY",
+   "FOOD",
+   "ROBBER"
   ],
   "close": [
-   "SPORT",
-   "GAME",
-   "GLOBE",
-   "SPHERE",
-   "ROUND"
+   "MONEY",
+   "SAVINGS",
+   "SHORE",
+   "VAULT",
+   "CASH",
+   "ACCOUNT"
   ],
   "why": [
-   "snowball",
-   "football",
-   "eyeball",
-   "crystal ball",
-   "basketball"
+   "a river bank",
+   "a blood bank",
+   "a piggy bank",
+   "a food bank",
+   "a bank robber"
   ]
  },
  {
@@ -238,32 +239,31 @@
  },
  {
   "n": 9, "link": "with",
-  "type": "clever",
+  "type": "easy",
   "answers": [
-   "BANK",
-   "BANKS"
+   "BALL",
+   "BALLS"
   ],
   "clues": [
-   "RIVER",
-   "BLOOD",
-   "PIGGY",
-   "FOOD",
-   "ROBBER"
+   "CRYSTAL",
+   "EYE",
+   "SNOW",
+   "FOOT",
+   "BASKET"
   ],
   "close": [
-   "MONEY",
-   "SAVINGS",
-   "SHORE",
-   "VAULT",
-   "CASH",
-   "ACCOUNT"
+   "SPORT",
+   "GAME",
+   "GLOBE",
+   "SPHERE",
+   "ROUND"
   ],
   "why": [
-   "a river bank",
-   "a blood bank",
-   "a piggy bank",
-   "a food bank",
-   "a bank robber"
+   "crystal ball",
+   "eyeball",
+   "snowball",
+   "football",
+   "basketball"
   ]
  },
  {
