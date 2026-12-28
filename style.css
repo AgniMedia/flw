@@ -41,6 +41,7 @@ body { overflow: hidden; }
 .app.kb { gap: 6px; }
 @media (pointer: coarse) and (max-width: 759px) { .app { position: fixed; top: 0; left: 0; right: 0; transform: translateY(var(--vvtop, 0px)); } }
 .app.kb .where { display: none; }
+.app.kb .play:has(.word:not([hidden])) .link { display: none; }   /* keyboard up: the word's boxes need the room */
 
 /* desktop: the night beach fills the window behind the column */
 @media (min-width: 760px) {
@@ -234,6 +235,11 @@ body { overflow: hidden; }
 .clue.new { animation: surface .6s ease-out; }
 @keyframes surface { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .clue.hid { color: transparent; background: repeating-linear-gradient(135deg, #101b21 0 6px, #0d171c 6px 12px); border-style: dashed; min-width: 42px; user-select: none; }
+.word { display: flex; align-items: center; gap: 5px; margin: 0; color: var(--dim); font-size: 15px; }
+.word[hidden] { display: none; }
+.word i { display: grid; place-items: center; width: 32px; height: 36px; border: 1px solid var(--line); border-bottom: 2px solid var(--fog); border-radius: 8px; background: var(--panel); font: 22px/1 var(--title); color: var(--coral2); }
+.word i.new { animation: surface .6s ease-out; }
+.word > span:last-child { margin-left: 6px; }
 form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 0; }
 #guess { min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); font-size: 18px; letter-spacing: .04em; text-transform: uppercase; }
 #guess::placeholder { text-transform: none; letter-spacing: 0; color: #6f8286; }

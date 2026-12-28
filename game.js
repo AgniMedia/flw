@@ -30,6 +30,8 @@
   const live = () => !!G && G.result === 0;
   const pos = () => (G.result === 1 ? G.winStage : G.result === -1 ? 4 : Math.min(G.steps.length, 4));   // a loss always ends in his jaws
   const cluesShown = () => (live() ? Math.min(G.steps.length + C.START_CLUES, 5) : 5);
+  // the button always offers the next bit of help, and the answer only once there is none left
+  const revealLabel = () => (cluesShown() < 5 ? "Reveal a clue" : G.steps.length < 4 ? "Show the first letter" : "See the answer");
   const eaten = () => G.steps.filter(s => s.k === "guess").map(s => s.w);
   const say = (t, warn) => { const m = $("msg"); m.textContent = t; m.classList.toggle("warn", !!warn); if ($("hint")) $("hint").classList.toggle("off", !!t); };
 
@@ -150,7 +152,13 @@
     const shown = cluesShown();
 
     $("cc").textContent = over ? "All five clues" : (shown === 5 ? "All five clues" : `${shown} of 5 clues`);
-    sureAt = 0; $("reveal").textContent = shown === 5 ? "See the answer" : "Reveal a clue";   // once there's nothing left to reveal
+    sureAt = 0; $("reveal").textContent = revealLabel();
+    // Late help, by his step and never by time: the word's length once all five clues are up, its first letter when he's behind you.
+    const word = P.answers[0], letter = G.steps.length >= 4;
+    $("word").hidden = over || shown < 5;
+    $("word").innerHTML = over || shown < 5 ? "" : `<span class="vh">${word.length} letters${letter ? `, starting with ${esc(word[0])}` : ""}</span>` +
+      [...word].map((c, i) => `<i aria-hidden="true"${letter && !i ? ` class="got${o.fresh ? " new" : ""}"` : ""}>${letter && !i ? esc(c) : ""}</i>`).join("") +
+      `<span aria-hidden="true">${word.length} letters</span>`;
     $("link").hidden = over || !LINK[P.link];
     $("link").innerHTML = LINK[P.link] ? `Tonight's link: <b>${LINK[P.link]}</b>` : "";
     $("ccrow").hidden = over;
@@ -271,8 +279,8 @@
     if (nudged || busy || !G.t0 || document.hidden || document.querySelector("dialog[open]") || Date.now() - idleAt < BY.nudgeMs) return;
     nudged = true;
     S.wiggle();
-    if (cluesShown() === 5) say("Take your time. He only moves when you guess.");
-    else { say(" "); $("msg").innerHTML = `Stuck? <button class="inline" type="button" id="nudgeBtn">Reveal a clue</button> He'll step closer.`; }
+    if (G.steps.length >= 4) say("Take your time. He only moves when you guess.");
+    else { say(" "); $("msg").innerHTML = `Stuck? <button class="inline" type="button" id="nudgeBtn">${revealLabel()}</button> He'll step closer.`; }
   }
 
   /* ---------- before puzzle #1 ---------- */
@@ -280,7 +288,7 @@
   let waiting = false;
   function waitForLaunch() {
     waiting = true;
-    ["ccrow", "link", "clues", "form", "hint", "fed", "end"].forEach(id => ($(id).hidden = true));
+    ["ccrow", "link", "clues", "word", "form", "hint", "fed", "end"].forEach(id => ($(id).hidden = true));
     $("soon").hidden = false;
     const [y, m, d] = C.LAUNCH_DATE.split("-").map(Number);
     $("launchDay").textContent = new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
@@ -340,12 +348,12 @@
 
   function onReveal() {
     if (!live() || busy) return;
-    if (cluesShown() === 5) return seeAnswer();
+    if (G.steps.length >= 4) return seeAnswer();
     BY.track("reveal");
     wrong(null, "reveal");
   }
 
-  // All five clues are up and they'd rather know. Two taps, so a stray one can't end the night.
+  // No help left and they'd rather know. Two taps, so a stray one can't end the night.
   function seeAnswer() {
     const now = Date.now();
     if (!sureAt) {
