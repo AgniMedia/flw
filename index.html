@@ -58,10 +58,12 @@
 
   <section class="end" id="end" hidden>
     <h2 id="endTitle" tabindex="-1"></h2>
+    <div class="vsres" id="vsRes" hidden></div>
     <p class="ans" id="endAns"></p>
     <p class="fed" id="endFed"></p>
+    <button class="btn sharebtn" type="button" id="challengeBtn">Challenge a friend</button>
     <div class="row">
-      <button class="btn sharebtn" type="button" id="shareBtn">Share</button>
+      <button class="btn ghost grow" type="button" id="shareBtn">Share</button>
       <button class="btn ghost" type="button" id="statsBtn">Stats</button>
     </div>
     <div class="shareto" id="shareTo" hidden>
@@ -75,6 +77,7 @@
     <ul class="whys" id="whys"></ul>
   </section>
 
+  <p class="vs" id="vs" hidden></p>
   <div class="ccrow" id="ccrow">
     <p class="cc" id="cc">2 of 5 clues</p>
     <button class="btn ghost small" type="button" id="reveal">Reveal a clue</button>
@@ -116,6 +119,15 @@
   <ul class="dist" id="statsDist"></ul>
   <small>Kept on this device only.</small>
   <div class="row"><button class="btn" type="button" id="statsClose">Back to it</button></div>
+</div></dialog>
+
+<dialog id="nameDlg" aria-labelledby="nameT"><div class="dlg">
+  <h2 id="nameT">Challenge a friend</h2>
+  <p class="dlgp">They play the same puzzle, then see your result next to theirs.</p>
+  <label class="namelbl" for="chName">Your name, so they know who to beat</label>
+  <input id="chName" maxlength="12" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="send" placeholder="Optional">
+  <small>Asked once. Kept on this device.</small>
+  <div class="row"><button class="btn grow" type="button" id="nameGo">Send challenge</button></div>
 </div></dialog>
 
 <script src="config.js"></script>

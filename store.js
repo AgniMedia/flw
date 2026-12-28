@@ -24,17 +24,19 @@
 
   // A game record:
   // { n, t0, t1, result: 0 live | 1 won | -1 lost, winStage,
-  //   steps: [{ k: "guess" | "reveal" (or "clock", from before 26 Dec 2026), w?: "WORD", at }], close: ["WORD"] }
+  //   steps: [{ k: "guess" | "reveal" (or "clock", from before 26 Dec 2026), w?: "WORD", at }], close: ["WORD"],
+  //   vs?: { name, won, steps: "gr" } the friend who challenged them to this puzzle,
+  //   off?: 1 an earlier night played from a challenge: kept out of stats and streaks }
   function game(n) {
     return mem.games[n] || (mem.games[n] = { n, t0: 0, t1: 0, result: 0, winStage: null, steps: [], close: [] });
   }
 
   function stats(todayN) {
-    const done = Object.values(mem.games).filter(g => g.result !== 0);
+    const done = Object.values(mem.games).filter(g => g.result !== 0 && !g.off);
     const won = done.filter(g => g.result === 1);
     const byStage = [0, 0, 0, 0, 0];
     won.forEach(g => { if (g.winStage != null) byStage[g.winStage]++; });
-    const isDone = n => mem.games[n] && mem.games[n].result !== 0;
+    const isDone = n => mem.games[n] && mem.games[n].result !== 0 && !mem.games[n].off;
     // streak = nights played in a row, won or lost: back from today, or from yesterday if today isn't finished
     let start = todayN;
     const t = mem.games[todayN];
