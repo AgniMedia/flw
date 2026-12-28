@@ -37,17 +37,24 @@
 
   /* ---------- a day's game ---------- */
 
-  async function openDay(num) {
+  // vs: a friend's challenge to this puzzle (from the link). Returns false if the puzzle couldn't be loaded.
+  async function openDay(num, vs) {
     let p;
     try { p = await BY.loadPuzzle(num); }
-    catch (e) { say("Glubbo couldn't fetch tonight's puzzle. Check your connection and refresh the page.", true); return; }
+    catch (e) { if (!vs) say("Glubbo couldn't fetch tonight's puzzle. Check your connection and refresh the page.", true); return false; }
     n = num; P = p; G = store.game(n); newDay = false; shownClues = 0;
+    if (vs) {
+      G.vs = { name: vs.name, won: vs.won, steps: vs.steps };
+      if (n < BY.todayNumber() && !G.t0) G.off = 1;   // an earlier night, played only for the challenge: no stats or streak
+      store.save();
+    }
     say(""); active();
     // First visit with a puzzle to play: show How to play first.
     if (!helpSeen() && live() && !G.t0) { gate = true; $("helpClose").textContent = "Start"; openHelp(); }
     begin();
     render({ instant: true });
     BY.worldFed.lastNight(n);  // no-op until the feature is switched on
+    return true;
   }
 
   // For analytics, from this device's own saved games and nothing personal:
@@ -84,6 +91,7 @@
     } else {
       BY.track("lost", { n, first: visit().first });
     }
+    if (G.vs) BY.track("challenge_done", { res: ["lost", "tie", "won"][versus() + 1] });
     say("");
     BY.worldFed.reportEaten(n, eaten());
   }
@@ -138,7 +146,7 @@
   function settleOld(today) {
     let changed = false;
     for (const g of Object.values(store.data.games)) {
-      if (g.n >= today || g.result !== 0 || !g.steps.length) continue;
+      if (g.n >= today || g.result !== 0 || !g.steps.length || g.off) continue;
       g.result = -1; g.t1 = g.steps[g.steps.length - 1].at;
       changed = true;
     }
@@ -162,6 +170,10 @@
     $("link").hidden = over || !LINK[P.link];
     $("link").innerHTML = LINK[P.link] ? `Tonight's link: <b>${LINK[P.link]}</b>` : "";
     $("ccrow").hidden = over;
+    $("vs").hidden = over || !G.vs;
+    $("vs").innerHTML = G.vs && !over
+      ? `<b>${esc(G.vs.name)}</b> challenged you${G.off ? ` to puzzle #${n}, from an earlier night` : ""}. Their result shows when you finish.`
+      : "";
     $("clues").hidden = over;
     $("play").classList.toggle("over", over);
     $("app").classList.toggle("over", over);
@@ -202,11 +214,11 @@
   // The result card. Squares, like other daily puzzles, so it reads as a result at a glance:
   // 🟥 he ate a wrong word · 🟧 he stepped closer without one (a revealed clue) · 🟩 banished · ⬛ steps he never took.
   // Then where he was (a brag or a narrow escape) and your famous last words: never the answer, never a close guess.
-  function shareText() {
+  function resultLines() {
     const won = G.result === 1, fed = eaten(), last = fed[fed.length - 1];
     const sq = st => (!st ? "⬛" : st.k === "guess" ? "🟥" : "🟧");   // a loss can have unused steps: they asked to see the answer
     const row = [0, 1, 2, 3, 4].map(i => (!won ? sq(G.steps[i]) : i < G.winStage ? sq(G.steps[i]) : i === G.winStage ? "🟩" : "⬛")).join("");
-    const streak = store.stats(n).current;
+    const streak = G.off ? 0 : store.stats(n).current;
     const lines = [`${C.SHARE_NAME} #${n}` + (streak > 1 ? ` 🔥${streak}` : ""), row];
     if (won) {
       lines.push(`Banished Glubbo ${SHARE_WHERE[G.winStage]}`);
@@ -214,8 +226,50 @@
     } else {
       lines.push(`Glubbo ate me. My famous last words: ${last ? `"${last}"` : "…nothing."}`);
     }
-    lines.push(`${C.DOMAIN}/play`);
+    return lines;
+  }
+  const shareText = () => [...resultLines(), `${C.DOMAIN}/play`].join("\n");
+
+  /* ---------- challenge a friend ----------
+     The challenger's result rides in the link, so no database is needed:
+       famouslastwords.io/play?by=Sam&c=7wgr  = puzzle #7, w(on) or l(ost), then each step he took:
+       g = a wrong guess he ate, r = a revealed clue. The answer is never in it.
+     The friend plays the same puzzle and sees both results side by side at the end. */
+  const CH = /^(\d{1,4})([wl])([gr]{0,5})$/;
+  const cleanName = s => String(s || "").replace(/[^\p{L}\p{N} '-]/gu, "").replace(/\s+/g, " ").replace(/^[\s'-]+|[\s'-]+$/g, "").slice(0, 12).trim();
+  function readChallenge() {
+    try {
+      const q = new URLSearchParams(location.search), m = CH.exec(q.get("c") || "");
+      if (!m) return null;
+      const num = +m[1], won = m[2] === "w", steps = m[3];
+      if (num < 1 || (won ? steps.length > 4 : steps.length < 4)) return null;   // not a result the game can produce
+      return { n: num, won, steps, name: cleanName(q.get("by")) || "A friend" };
+    } catch (e) { return null; }
+  }
+  const kinds = g => g.steps.map(s => (s.k === "guess" ? "g" : "r")).join("");
+  // Lower is better: banished at an earlier step, then fewer wrong words fed to him. Both eaten is a tie.
+  const rank = (won, steps) => (won ? steps.length * 10 + (steps.match(/g/g) || []).length : 100);
+  const versus = () => Math.sign(rank(G.vs.won, G.vs.steps) - rank(G.result === 1, kinds(G)));   // 1 you win, -1 they do
+  const squares = (won, steps) => [0, 1, 2, 3, 4].map(i => (i < steps.length ? (steps[i] === "g" ? "🟥" : "🟧") : won && i === steps.length ? "🟩" : "⬛")).join("");
+  const VS_WHERE = ["on the horizon", "in the water", "on the sand", "under the lamp", "at the last step"];
+  function challengeLink() {
+    const name = store.prefs.chName ? `by=${encodeURIComponent(store.prefs.chName).replace(/%20/g, "+")}&` : "";
+    return `${C.DOMAIN}/play?${name}c=${n}${G.result === 1 ? "w" : "l"}${kinds(G)}`;   // ends in a letter, so chat apps keep all of it
+  }
+  function challengeText() {
+    const lines = resultLines();
+    if (G.vs && versus() > 0) lines.push(`I beat ${G.vs.name}.`);
+    lines.push("Think you can beat me? Play the same puzzle:", challengeLink());
     return lines.join("\n");
+  }
+  function renderVersus() {
+    const box = $("vsRes");
+    box.hidden = !G.vs;
+    if (!G.vs) { box.innerHTML = ""; return; }
+    const v = versus(), who = esc(G.vs.name);
+    const head = v > 0 ? `You beat ${who}!` : v < 0 ? `${who} wins this round.` : "Dead even. Glubbo is confused.";
+    const row = (name, won, steps) => `<div class="vsrow"><span><b>${esc(name)}</b><em>${won ? `banished ${VS_WHERE[steps.length]}` : "eaten"}</em></span><span class="sq" aria-hidden="true">${squares(won, steps)}</span></div>`;
+    box.innerHTML = `<h3 class="${v > 0 ? "" : v < 0 ? "lost" : "tie"}">${head}</h3>` + row("You", G.result === 1, kinds(G)) + row(G.vs.name, G.vs.won, G.vs.steps);
   }
 
   // Phones get their own share menu; desktops, and anything without one, copy to the clipboard.
@@ -227,6 +281,7 @@
     $("endTitle").textContent = won ? "Banished Glubbo! He'll be back tomorrow." : "Those really were your famous last words.";
     $("endTitle").className = won ? "won" : "lost";
     $("endAns").innerHTML = `The word was <b>${esc(P.answers[0])}</b>.`;
+    renderVersus();
     $("whys").innerHTML = P.clues.map((c, i) => `<li><b>${esc(c)}</b><span>${esc(P.why[i] || "")}</span></li>`).join("");
     $("endFed").textContent = won
       ? (fed.length ? `Nearly your last words: ${fed.join(", ")}.` : "No last words tonight. Glubbo went hungry.")
@@ -258,7 +313,7 @@
     if (live()) return;
     const el = $("next");
     if (newDay) {
-      if (!el.querySelector("button")) el.innerHTML = `<button class="btn ghost" type="button" id="tonight">Tonight's puzzle is ready</button>`;
+      if (!el.querySelector("button")) el.innerHTML = `<button class="btn ghost" type="button" id="tonight">${G.vs ? "Play today's puzzle" : "Tonight's puzzle is ready"}</button>`;
     } else {
       const t = BY.fmtClock(BY.msToMidnight());
       if (t !== nextText) { nextText = t; el.innerHTML = `Glubbo returns in <b>${t}</b>`; }
@@ -390,6 +445,33 @@
     setTimeout(() => (b.textContent = shareLabel()), 1800);
   }
 
+  // The first time, ask for a name (optional) so the friend knows who to beat. Never asked again.
+  function challenge() {
+    if (store.prefs.chAsked) return sendChallenge();
+    $("chName").value = store.prefs.chName || "";
+    openDlg($("nameDlg"));
+    if (!coarse.matches) $("chName").focus();
+  }
+  function nameGo() {
+    store.prefs.chName = cleanName($("chName").value);
+    store.prefs.chAsked = true;
+    store.save();
+    closeDlg($("nameDlg"));
+    sendChallenge();
+  }
+  async function sendChallenge() {
+    const t = challengeText(), b = $("challengeBtn");
+    if (nativeShare()) {
+      try { await navigator.share({ text: t }); BY.track("challenge_click", { method: "native" }); return; }
+      catch (e) { if (e && e.name === "AbortError") { BY.track("challenge_click", { method: "native" }); return; } }
+    }
+    const ok = await copyText(t);
+    BY.track("challenge_click", { method: "copy" });
+    b.textContent = ok ? "Copied! Send it to a friend" : "Copy the text below";
+    if (!ok) { $("share").textContent = t; $("share").hidden = false; }
+    setTimeout(() => (b.textContent = "Challenge a friend"), 2200);
+  }
+
   const helpSeen = () => !!store.prefs.seenHelp || Object.values(store.data.games).some(g => g.t0);
   function helpClosed() {
     active();
@@ -476,6 +558,9 @@
       d.addEventListener("click", e => { if (e.target === d) closeDlg(d); });  // the backdrop: the dialog has no padding of its own
     }
     $("shareBtn").addEventListener("click", share);
+    $("challengeBtn").addEventListener("click", challenge);
+    $("nameGo").addEventListener("click", nameGo);
+    $("chName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nameGo(); } });
     $("soundBtn").addEventListener("click", () => { snd.set(!snd.on()); soundIcon(); });
     for (const [id, method] of [["toWa", "whatsapp"], ["toX", "x"], ["toMail", "email"]])
       $(id).addEventListener("click", () => BY.track("share_click", { method }));
@@ -500,11 +585,13 @@
     store.load();
     if (hot && hot.v === 1) store.adopt(hot);
     try { window.claude?.hot?.snapshot?.(() => store.data); } catch (e) {}
+    const ch = readChallenge();
     if (/^\/(s|play)\/?$/.test(location.pathname)) {   // a shared link (/play, or /s from launch night): note it, then show the plain address
       src = "share";
-      BY.track("share_visit");
+      if (!ch) BY.track("share_visit");
       try { history.replaceState(null, "", "/" + location.search); } catch (e) {}
     }
+    if (ch) { src = "challenge"; BY.track("challenge_visit"); }
     document.title = C.SITE_NAME;
     $("siteName").textContent = C.SITE_NAME;
     $("tagline").textContent = C.TAGLINE;
@@ -513,13 +600,20 @@
     S.setWinter(BY.winter());
     bind();
     if (BY.prelaunch()) waitForLaunch();
-    else { settleOld(BY.todayNumber()); openDay(BY.todayNumber()); }
+    else { settleOld(BY.todayNumber()); openFirst(ch); }
     setInterval(tick, 250);
     if (matchMedia("(pointer:fine)").matches) focusInput();
   }
 
+  // A challenge opens the friend's puzzle (any night up to tomorrow, for friends in later time zones;
+  // the server refuses anything newer). A broken or unavailable one quietly falls back to today's.
+  async function openFirst(ch) {
+    if (ch && ch.n <= BY.todayNumber() + 1 && await openDay(ch.n, ch)) return;
+    openDay(BY.todayNumber());
+  }
+
   // for tests and the console
-  BY.game = { get state() { return G; }, get number() { return n; }, get busy() { return busy; }, shareText, tick, openDay };
+  BY.game = { get state() { return G; }, get number() { return n; }, get busy() { return busy; }, shareText, challengeText, tick, openDay };
 
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 })();

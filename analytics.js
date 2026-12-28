@@ -2,7 +2,8 @@
   Analytics hooks. Off until BY_CONFIG.ANALYTICS.provider is set: no script loads and nothing is sent.
   Umami counts every event AND every property towards the monthly limit, so keep both few.
   Events: started {n, src, age}, won {n, first, stage}, lost {n, first}, reveal,
-    share_click {method}, share_visit, help_open.
+    share_click {method}, share_visit, help_open,
+    challenge_click {method}, challenge_visit, challenge_done {res}.
     Country: Umami and Vercel both record it for every visit from their own lookup, and events
     can be filtered by it, so the game never looks up players' locations itself.
 */

@@ -435,3 +435,20 @@ dialog small { display: block; color: var(--dim); font-size: 14px; margin-bottom
 .world.s3 .blood { opacity: .75; }
 .world.s4 .blood { opacity: .95; }
 .world.won .blood { opacity: 0; transition-duration: 4s; }
+
+/* ---------- challenge a friend ---------- */
+.vs { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); color: var(--fog); font-size: 15px; line-height: 1.35; }
+.vs b { color: var(--ink); }
+.vsres { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); }
+.vsres h3 { font-size: 21px; color: #ffd2a6; }
+.vsres h3.lost { color: var(--coral2); }
+.vsres h3.tie { color: var(--ink); }
+.vsrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 15px; line-height: 1.3; }
+.vsrow b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vsrow em { display: block; font-style: normal; color: var(--dim); font-size: 13.5px; }
+.vsrow .sq { white-space: nowrap; letter-spacing: 1px; }
+.btn.grow { flex: 1 1 auto; }
+.dlgp { margin: 0 0 14px; color: var(--fog); line-height: 1.4; }
+.namelbl { display: block; font-weight: 700; margin-bottom: 6px; }
+#chName { width: 100%; min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); font-size: 18px; margin-bottom: 6px; }
+#chName:focus { border-color: var(--fog); outline: none; box-shadow: 0 0 0 2px rgba(169,188,192,.35); }
